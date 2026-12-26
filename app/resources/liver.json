@@ -1,0 +1,95 @@
+{
+ "order": 4,
+ "id": "liver",
+ "ko": "간",
+ "en": "Liver",
+ "system": "소화기계",
+ "stage": "planned",
+ "line": "피와 담즙이 서로 반대 방향으로 흐르는 간소엽을 들여다봅니다.",
+ "structures": [
+  {
+   "id": "hepatocyte",
+   "ko": "간세포",
+   "en": "Hepatocyte",
+   "parts": "hepat 간 + cyte 세포",
+   "desc": "간 부피의 약 80%를 차지하며 담즙을 만듭니다."
+  },
+  {
+   "id": "sinusoid",
+   "ko": "간 굴모세혈관",
+   "en": "Hepatic sinusoid",
+   "parts": "sinus 굴",
+   "desc": "간문맥과 간동맥의 피가 섞여 중심정맥으로 흐릅니다."
+  },
+  {
+   "id": "bile-canaliculus",
+   "ko": "담세관",
+   "en": "Bile canaliculus",
+   "parts": "canalicul 작은 관",
+   "desc": "간세포가 만든 담즙이 모이는 가는 틈입니다."
+  },
+  {
+   "id": "portal-triad",
+   "ko": "문맥 세동이",
+   "en": "Portal triad",
+   "parts": "tri 셋",
+   "desc": "담관, 간동맥 가지, 간문맥 가지가 모인 곳입니다."
+  },
+  {
+   "id": "central-vein",
+   "ko": "중심정맥",
+   "en": "Central vein",
+   "parts": "centr 가운데",
+   "desc": "굴모세혈관의 피가 모여 간정맥으로 갑니다."
+  },
+  {
+   "id": "kupffer",
+   "ko": "쿠퍼세포",
+   "en": "Kupffer cell",
+   "parts": "사람 이름에서 온 말",
+   "desc": "오래된 혈구와 세균을 잡아먹는 세포입니다."
+  },
+  {
+   "id": "common-bile-duct",
+   "ko": "온쓸개관",
+   "en": "Common bile duct",
+   "parts": "온간관과 쓸개주머니관이 합쳐진 관",
+   "desc": "담즙이 샘창자로 가는 길입니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "blood-in",
+   "ko": "피의 흐름",
+   "desc": "문맥 세동이에서 중심정맥으로, 바깥에서 가운데로 흐릅니다."
+  },
+  {
+   "id": "bile-out",
+   "ko": "담즙의 흐름",
+   "desc": "간세포에서 담관으로, 가운데에서 바깥으로 흐릅니다."
+  }
+ ],
+ "visual": {
+  "view": "간 전체에서 육각형 간소엽으로 확대",
+  "technique": "SVG 확대 전환, 두 방향 입자",
+  "must": [
+   "피와 담즙의 방향이 반대다"
+  ],
+  "simplified": [
+   "간소엽을 정육각형으로 그린다"
+  ]
+ },
+ "mistakes": [
+  "담즙은 쓸개가 아니라 간이 만든다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

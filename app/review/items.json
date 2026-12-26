@@ -1,0 +1,270 @@
+[
+  {
+    "id": "home",
+    "title": "첫 화면",
+    "question": "첫인상과 색, 글이 새 방향에 맞나요?",
+    "recommend": "수술포 녹색 위에 움직이는 심장을 크게 둡니다.",
+    "route": "#/"
+  },
+  {
+    "id": "topics",
+    "title": "주제 목록",
+    "question": "10개 주제와 상태 표시가 알맞나요?",
+    "recommend": "심장만 배울 수 있음으로 두고 나머지는 솔직하게 제작 중으로 표시합니다.",
+    "route": "#/",
+    "highlight": ".topics"
+  },
+  {
+    "id": "see-eject",
+    "title": "보기: 심실이 피를 내보내는 순간",
+    "question": "심장 그림의 품질이 충분한가요? 이 수준이 나머지 장기의 기준이 됩니다.",
+    "recommend": "이 화풍을 기준으로 다른 장기를 만듭니다.",
+    "route": "#/heart/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.27"
+      ]
+    ]
+  },
+  {
+    "id": "see-fill",
+    "title": "보기: 심실이 채워지는 순간",
+    "question": "앞 그림과 비교해 판막과 벽의 차이가 보이나요?",
+    "recommend": "판막 여닫힘과 벽 두께 변화를 이 정도로 유지합니다.",
+    "route": "#/heart/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.56"
+      ]
+    ]
+  },
+  {
+    "id": "labels",
+    "title": "보기: 이름표",
+    "question": "이름표의 크기와 위치가 읽기 편한가요?",
+    "recommend": "처음에는 숨기고 버튼으로 켭니다.",
+    "route": "#/heart/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.125"
+      ],
+      [
+        "click",
+        "text=이름표"
+      ]
+    ]
+  },
+  {
+    "id": "route",
+    "title": "따라가기",
+    "question": "피 한 방울이 되어 다음 곳을 고르는 방식이 학습에 도움이 될까요?",
+    "recommend": "순서를 외우는 대신 직접 길을 찾게 합니다.",
+    "route": "#/heart/route",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.56"
+      ],
+      [
+        "click",
+        "summary"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"오른심방\")"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"삼첨판\")"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"오른심실\")"
+      ]
+    ]
+  },
+  {
+    "id": "route-wrong",
+    "title": "따라가기: 잘못 골랐을 때",
+    "question": "틀린 이유를 알려 주는 말이 알맞나요?",
+    "recommend": "점수 대신 이유와 다음에 찾을 것을 알려 줍니다.",
+    "route": "#/heart/route",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.56"
+      ],
+      [
+        "click",
+        "summary"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"오른심방\")"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"왼심실\")"
+      ]
+    ]
+  },
+  {
+    "id": "terms",
+    "title": "용어",
+    "question": "한글, 영어, 낱말 뜻, 발음의 구성이 충분한가요?",
+    "recommend": "그림과 목록 어느 쪽에서 골라도 함께 바뀝니다.",
+    "route": "#/heart/terms",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.56"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"승모판\")"
+      ]
+    ]
+  },
+  {
+    "id": "explain",
+    "title": "설명하기",
+    "question": "스스로 쓰고 핵심 항목과 비교하는 방식이 괜찮나요?",
+    "recommend": "자동 채점 없이 스스로 점검합니다.",
+    "route": "#/heart/explain",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.27"
+      ],
+      [
+        "fill",
+        "textarea",
+        "온몸을 돌고 온 피는 위대정맥으로 들어와 오른심방에 모입니다."
+      ],
+      [
+        "click",
+        "summary"
+      ]
+    ]
+  },
+  {
+    "id": "check",
+    "title": "확인",
+    "question": "문제는 마지막에 짧게만 냅니다. 이 비중이 알맞나요?",
+    "recommend": "5문제, 점수 없음, 틀리면 그림으로 돌아갑니다.",
+    "route": "#/heart/check",
+    "actions": [
+      [
+        "click",
+        ".question button >> nth=2"
+      ],
+      [
+        "click",
+        "text=그림에서 보기"
+      ]
+    ]
+  },
+  {
+    "id": "topic",
+    "title": "제작 중인 주제",
+    "question": "그림이 없는 동안 정리한 자료를 먼저 보여 줘도 될까요?",
+    "recommend": "제작 중임을 알리고 자료는 볼 수 있게 합니다.",
+    "route": "#/topic/lungs"
+  },
+  {
+    "id": "iv",
+    "title": "팔 정맥주사",
+    "question": "공개 전에는 어떻게 할까요?",
+    "recommend": "간호 전문가 검수 전에는 공개 주소에 올리지 않습니다.",
+    "route": "#/topic/arm-iv"
+  },
+  {
+    "id": "sources",
+    "title": "출처와 검수 상태",
+    "question": "출처와 한계를 이렇게 밝히면 충분한가요?",
+    "recommend": "모든 주제의 출처, 단순화한 점, 남은 검수를 공개합니다.",
+    "route": "#/sources"
+  },
+  {
+    "id": "missing",
+    "title": "없는 주소",
+    "question": "안내가 알맞나요?",
+    "recommend": "돌아갈 길 하나만 보여 줍니다.",
+    "route": "#/nothing"
+  },
+  {
+    "id": "m-home",
+    "title": "휴대폰: 첫 화면",
+    "question": "휴대폰에서도 첫인상이 좋은가요?",
+    "recommend": "글을 먼저, 심장을 아래에 둡니다.",
+    "route": "#/",
+    "mobile": true
+  },
+  {
+    "id": "m-see",
+    "title": "휴대폰: 보기",
+    "question": "그림과 설명의 비율이 알맞나요?",
+    "recommend": "그림은 위에 붙고 설명만 움직입니다.",
+    "route": "#/heart/see",
+    "mobile": true,
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.27"
+      ]
+    ]
+  },
+  {
+    "id": "m-route",
+    "title": "휴대폰: 따라가기",
+    "question": "손가락으로 누르기에 충분한가요?",
+    "recommend": "그림에서 누르기 어려우면 목록에서 고를 수 있습니다.",
+    "route": "#/heart/route",
+    "mobile": true,
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.56"
+      ],
+      [
+        "click",
+        "summary"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"오른심방\")"
+      ]
+    ]
+  },
+  {
+    "id": "m-terms",
+    "title": "휴대폰: 용어",
+    "question": "이름표와 설명이 읽기 편한가요?",
+    "recommend": "고른 구조의 이름표만 보여 줍니다.",
+    "route": "#/heart/terms",
+    "mobile": true,
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.27"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"대동맥판\")"
+      ]
+    ]
+  }
+]

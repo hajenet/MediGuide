@@ -1,0 +1,93 @@
+{
+ "order": 5,
+ "id": "gallbladder",
+ "ko": "쓸개",
+ "en": "Gallbladder",
+ "system": "소화기계",
+ "stage": "planned",
+ "line": "지방이 샘창자에 들어온 뒤 담즙이 나오기까지를 따라갑니다.",
+ "structures": [
+  {
+   "id": "gallbladder",
+   "ko": "쓸개",
+   "en": "Gallbladder",
+   "parts": "gall 담즙 + bladder 주머니",
+   "desc": "담즙을 저장하고 농축해 내보냅니다."
+  },
+  {
+   "id": "cystic-duct",
+   "ko": "쓸개주머니관",
+   "en": "Cystic duct",
+   "parts": "cyst 주머니",
+   "desc": "쓸개와 온간관을 잇습니다."
+  },
+  {
+   "id": "common-hepatic-duct",
+   "ko": "온간관",
+   "en": "Common hepatic duct",
+   "parts": "hepat 간",
+   "desc": "좌우 간관이 합쳐진 관입니다."
+  },
+  {
+   "id": "common-bile-duct",
+   "ko": "온쓸개관",
+   "en": "Common bile duct",
+   "parts": "bile 담즙",
+   "desc": "담즙을 샘창자로 보냅니다."
+  },
+  {
+   "id": "duodenum",
+   "ko": "샘창자",
+   "en": "Duodenum",
+   "parts": "duoden 열둘",
+   "desc": "작은창자의 첫 부분입니다."
+  },
+  {
+   "id": "ampulla-sphincter",
+   "ko": "간췌관 조임근",
+   "en": "Hepatopancreatic sphincter",
+   "parts": "sphincter 조임근",
+   "desc": "담즙과 이자액이 샘창자로 나가는 문입니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "store",
+   "ko": "저장과 농축",
+   "desc": "식사 사이에는 담즙이 쓸개로 들어가 물이 빠지며 진해집니다."
+  },
+  {
+   "id": "release",
+   "ko": "분비",
+   "desc": "지방이 있는 미즙이 들어오면 CCK가 나와 쓸개가 수축하고 담즙이 나갑니다."
+  },
+  {
+   "id": "emulsify",
+   "ko": "유화",
+   "desc": "큰 지방 방울이 작은 방울로 나뉩니다."
+  }
+ ],
+ "visual": {
+  "view": "간 아래면과 담도, 샘창자",
+  "technique": "SVG 수축과 관 속 흐름",
+  "must": [
+   "쓸개 수축과 조임근 열림이 이어진다"
+  ],
+  "simplified": [
+   "이자관은 연결만 보여 준다"
+  ]
+ },
+ "mistakes": [
+  "쓸개를 떼어도 간은 담즙을 계속 만든다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

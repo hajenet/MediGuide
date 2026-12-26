@@ -1,0 +1,117 @@
+{
+ "order": 3,
+ "id": "lungs",
+ "ko": "폐",
+ "en": "Lungs",
+ "system": "호흡기계",
+ "stage": "planned",
+ "line": "가로막이 내려가면 왜 공기가 들어오는지, 폐포에서 무엇이 오가는지 봅니다.",
+ "structures": [
+  {
+   "id": "trachea",
+   "ko": "기관",
+   "en": "Trachea",
+   "parts": "trache 기관",
+   "desc": "공기가 폐로 가는 큰 통로입니다."
+  },
+  {
+   "id": "bronchus",
+   "ko": "기관지",
+   "en": "Bronchus",
+   "parts": "bronch 기관지",
+   "desc": "기관에서 좌우 폐로 갈라집니다."
+  },
+  {
+   "id": "right-lung",
+   "ko": "오른폐",
+   "en": "Right lung",
+   "parts": "lobe 엽",
+   "desc": "위, 중간, 아래 세 엽입니다."
+  },
+  {
+   "id": "left-lung",
+   "ko": "왼폐",
+   "en": "Left lung",
+   "parts": "lobe 엽",
+   "desc": "위, 아래 두 엽이고 심장 자리인 심장패임이 있습니다."
+  },
+  {
+   "id": "pleura",
+   "ko": "가슴막",
+   "en": "Pleura",
+   "parts": "pleur 옆구리, 가슴막",
+   "desc": "폐를 싸는 두 겹의 막입니다."
+  },
+  {
+   "id": "diaphragm",
+   "ko": "가로막",
+   "en": "Diaphragm",
+   "parts": "dia 가로질러 + phragm 막",
+   "desc": "수축하면 내려가 가슴안을 넓힙니다."
+  },
+  {
+   "id": "intercostals",
+   "ko": "갈비사이근",
+   "en": "Intercostal muscles",
+   "parts": "inter 사이 + cost 갈비뼈",
+   "desc": "바깥갈비사이근이 수축하면 갈비뼈가 위와 바깥으로 움직입니다."
+  },
+  {
+   "id": "alveolus",
+   "ko": "폐포",
+   "en": "Alveolus",
+   "parts": "alveol 작은 공간",
+   "desc": "모세혈관과 기체를 주고받는 작은 주머니입니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "inspiration",
+   "ko": "들숨",
+   "desc": "가로막과 바깥갈비사이근이 수축해 가슴안이 넓어지고, 폐포압이 대기압보다 낮아져 공기가 들어옵니다."
+  },
+  {
+   "id": "expiration",
+   "ko": "날숨",
+   "desc": "조용한 날숨은 근육이 이완하고 폐가 탄성으로 줄어들며 일어납니다."
+  },
+  {
+   "id": "gas-exchange",
+   "ko": "가스 교환",
+   "desc": "산소와 이산화탄소가 각각 부분압이 높은 곳에서 낮은 곳으로 확산합니다."
+  }
+ ],
+ "visual": {
+  "view": "가슴 앞면과 폐포 확대 두 장면",
+  "technique": "가슴은 SVG, 폐포는 Three.js 투명 재질과 모세혈관",
+  "must": [
+   "들숨에 가로막이 내려간다",
+   "오른폐 3엽, 왼폐 2엽",
+   "공기는 압력 차로 움직인다"
+  ],
+  "simplified": [
+   "기체 입자 수는 비율로만 표현한다"
+  ]
+ },
+ "mistakes": [
+  "폐가 스스로 부푸는 것이 아니라 가슴안이 넓어져 압력이 낮아진다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 22.2 The Lungs",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 22.3 The Process of Breathing",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 22.4 Gas Exchange",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

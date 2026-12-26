@@ -1,0 +1,107 @@
+{
+ "order": 7,
+ "id": "large-intestine",
+ "ko": "대장",
+ "en": "Large intestine",
+ "system": "소화기계",
+ "stage": "planned",
+ "line": "묽은 내용물이 네 구간을 지나며 대변이 되는 과정을 봅니다.",
+ "structures": [
+  {
+   "id": "cecum",
+   "ko": "막창자",
+   "en": "Cecum",
+   "parts": "cec 막힌",
+   "desc": "소장의 내용물을 처음 받습니다."
+  },
+  {
+   "id": "appendix",
+   "ko": "막창자꼬리",
+   "en": "Appendix",
+   "parts": "append 매달리다",
+   "desc": "막창자에 붙은 가는 관입니다."
+  },
+  {
+   "id": "ascending",
+   "ko": "오름잘록창자",
+   "en": "Ascending colon",
+   "parts": "ascend 오르다",
+   "desc": "배 오른쪽에서 위로 갑니다."
+  },
+  {
+   "id": "transverse",
+   "ko": "가로잘록창자",
+   "en": "Transverse colon",
+   "parts": "trans 가로질러",
+   "desc": "배를 가로지릅니다."
+  },
+  {
+   "id": "descending",
+   "ko": "내림잘록창자",
+   "en": "Descending colon",
+   "parts": "descend 내려가다",
+   "desc": "배 왼쪽에서 아래로 갑니다."
+  },
+  {
+   "id": "sigmoid",
+   "ko": "구불잘록창자",
+   "en": "Sigmoid colon",
+   "parts": "sigm S자",
+   "desc": "S자로 굽어 곧창자로 이어집니다."
+  },
+  {
+   "id": "haustra",
+   "ko": "잘록창자팽대",
+   "en": "Haustra",
+   "parts": "haustr 퍼 올리다",
+   "desc": "주머니처럼 불룩한 부분입니다."
+  },
+  {
+   "id": "rectum",
+   "ko": "곧창자",
+   "en": "Rectum",
+   "parts": "rect 곧은",
+   "desc": "대변이 모이는 마지막 부분입니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "haustral",
+   "ko": "팽대 수축",
+   "desc": "느린 수축이 내용물을 옆 팽대로 옮기며 물을 흡수하게 합니다."
+  },
+  {
+   "id": "mass",
+   "ko": "집단운동",
+   "desc": "강한 연동 물결이 내용물을 곧창자 쪽으로 빠르게 밀어냅니다."
+  },
+  {
+   "id": "water",
+   "ko": "수분 흡수",
+   "desc": "묽은 내용물이 점점 단단해집니다."
+  }
+ ],
+ "visual": {
+  "view": "배 앞면의 대장 전체",
+  "technique": "SVG 경로 수축, 내용물 색과 질감 변화",
+  "must": [
+   "환자의 오른쪽에서 올라가 왼쪽으로 내려온다"
+  ],
+  "simplified": [
+   "시간을 크게 압축한다"
+  ]
+ },
+ "mistakes": [
+  "영양소 흡수는 대부분 소장에서 끝난다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.5 The Small and Large Intestines",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

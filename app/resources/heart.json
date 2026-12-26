@@ -1,0 +1,186 @@
+{
+ "order": 1,
+ "id": "heart",
+ "ko": "심장",
+ "en": "Heart",
+ "system": "순환기계",
+ "stage": "ready",
+ "line": "한 번 뛸 때 네 개의 방과 네 개의 판막이 어떤 순서로 움직이는지 봅니다.",
+ "structures": [
+  {
+   "id": "svc",
+   "ko": "위대정맥",
+   "en": "Superior vena cava",
+   "parts": "superior 위쪽 + vena 정맥 + cava 속이 빈",
+   "desc": "머리와 팔에서 돌아온, 산소가 적은 피를 오른심방으로 보냅니다."
+  },
+  {
+   "id": "ivc",
+   "ko": "아래대정맥",
+   "en": "Inferior vena cava",
+   "parts": "inferior 아래쪽 + vena cava 대정맥",
+   "desc": "몸통과 다리에서 돌아온, 산소가 적은 피를 오른심방으로 보냅니다."
+  },
+  {
+   "id": "ra",
+   "ko": "오른심방",
+   "en": "Right atrium",
+   "parts": "atrium 입구 방",
+   "desc": "온몸을 돌고 온 피가 처음 들어오는 방입니다."
+  },
+  {
+   "id": "tricuspid",
+   "ko": "삼첨판",
+   "en": "Tricuspid valve",
+   "parts": "tri 셋 + cusp 뾰족한 끝",
+   "desc": "오른심방과 오른심실 사이에 있습니다. 심실이 수축하면 닫혀 역류를 막습니다."
+  },
+  {
+   "id": "rv",
+   "ko": "오른심실",
+   "en": "Right ventricle",
+   "parts": "ventricle 작은 배, 빈 공간",
+   "desc": "피를 폐로 보냅니다. 폐순환은 짧고 저항이 작아 벽이 왼심실보다 얇습니다."
+  },
+  {
+   "id": "pulmonary-valve",
+   "ko": "폐동맥판",
+   "en": "Pulmonary valve",
+   "parts": "pulmon 폐",
+   "desc": "오른심실의 압력이 폐동맥간보다 높아지면 열립니다."
+  },
+  {
+   "id": "pulmonary-trunk",
+   "ko": "폐동맥간",
+   "en": "Pulmonary trunk",
+   "parts": "pulmon 폐 + trunk 줄기",
+   "desc": "산소가 적은 피를 양쪽 폐로 나릅니다. 동맥이지만 산소가 적은 피가 흐릅니다."
+  },
+  {
+   "id": "pulmonary-veins",
+   "ko": "폐정맥",
+   "en": "Pulmonary veins",
+   "parts": "pulmon 폐 + vein 정맥",
+   "desc": "폐에서 산소를 받은 피를 왼심방으로 나릅니다. 좌우 두 개씩 모두 네 개입니다."
+  },
+  {
+   "id": "la",
+   "ko": "왼심방",
+   "en": "Left atrium",
+   "parts": "atrium 입구 방",
+   "desc": "폐에서 산소를 받은 피가 들어오는 방입니다."
+  },
+  {
+   "id": "mitral",
+   "ko": "승모판",
+   "en": "Mitral valve",
+   "parts": "mitre 주교관 모양, 다른 이름은 이첨판(bicuspid)",
+   "desc": "왼심방과 왼심실 사이에 있고, 판막엽이 두 개입니다."
+  },
+  {
+   "id": "lv",
+   "ko": "왼심실",
+   "en": "Left ventricle",
+   "parts": "ventricle 작은 배, 빈 공간",
+   "desc": "피를 온몸으로 보냅니다. 큰 저항을 이겨야 해서 벽이 가장 두껍습니다."
+  },
+  {
+   "id": "aortic-valve",
+   "ko": "대동맥판",
+   "en": "Aortic valve",
+   "parts": "aort 대동맥",
+   "desc": "왼심실의 압력이 대동맥보다 높아지면 열립니다."
+  },
+  {
+   "id": "aorta",
+   "ko": "대동맥",
+   "en": "Aorta",
+   "parts": "aort 들어 올리다",
+   "desc": "산소가 많은 피를 온몸으로 보내는 가장 큰 동맥입니다."
+  },
+  {
+   "id": "septum",
+   "ko": "심실중격",
+   "en": "Interventricular septum",
+   "parts": "inter 사이 + ventricular 심실의 + septum 칸막이",
+   "desc": "좌우 심실을 나누는 두꺼운 근육 벽입니다."
+  },
+  {
+   "id": "chordae",
+   "ko": "힘줄끈",
+   "en": "Chordae tendineae",
+   "parts": "chorda 끈 + tendo 힘줄",
+   "desc": "판막엽을 꼭지근에 묶어, 심실이 수축할 때 판막이 심방 쪽으로 뒤집히지 않게 합니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "atrial-systole",
+   "ko": "심방 수축",
+   "desc": "약 0.1초. 심방이 남은 피 20~30%를 심실로 밀어 넣습니다. 심전도 P파 뒤에 일어납니다."
+  },
+  {
+   "id": "isovolumetric-contraction",
+   "ko": "등용적 수축",
+   "desc": "심실이 조이기 시작해 방실판막이 닫힙니다. 반달판막은 아직 닫혀 있어 피의 양이 변하지 않습니다."
+  },
+  {
+   "id": "ejection",
+   "ko": "심실 박출",
+   "desc": "심실 압력이 동맥보다 높아져 폐동맥판과 대동맥판이 열리고 피가 나갑니다. 심실 수축기 전체는 약 0.27초입니다."
+  },
+  {
+   "id": "isovolumetric-relaxation",
+   "ko": "등용적 이완",
+   "desc": "심실이 풀리며 반달판막이 닫힙니다. 네 판막이 모두 닫힌 짧은 순간입니다."
+  },
+  {
+   "id": "filling",
+   "ko": "심실 채움",
+   "desc": "방실판막이 열리고 심실의 70~80%가 저절로 채워집니다. 심실 이완기 전체는 약 0.43초입니다."
+  }
+ ],
+ "visual": {
+  "view": "앞에서 본 이마면 단면. 그림의 왼쪽이 환자의 오른쪽",
+  "technique": "SVG, 시간 함수로 모든 부위를 함께 움직임",
+  "must": [
+   "닫힌 판막으로 피가 지나가지 않는다",
+   "왼심실 벽이 오른심실 벽보다 두껍다",
+   "좌우 심실이 동시에 수축한다",
+   "대동맥은 폐동맥간 뒤로 지나간다"
+  ],
+  "simplified": [
+   "피의 양과 속도는 비율로만 표현한다",
+   "좌우 방의 배치를 한 단면에 펼쳐 놓았다",
+      "판막엽은 단면에 보이는 두 장만 그렸다. 삼첨판과 반달판막은 실제로 세 장이다",
+   "파란색은 산소가 적은 피를 구분하는 약속이며 실제 색은 검붉다"
+  ]
+ },
+ "mistakes": [
+  "폐동맥에는 산소가 적은 피, 폐정맥에는 산소가 많은 피가 흐른다. 동맥과 정맥은 산소가 아니라 심장에서 나가는지 들어오는지로 나눈다.",
+  "좌우 심장은 번갈아 뛰지 않고 동시에 뛴다.",
+  "심실이 채워지는 피의 대부분은 심방 수축 전에 저절로 들어온다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 19.1 Heart Anatomy",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 19.2 Cardiac Muscle and Electrical Activity",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 19.3 Cardiac Cycle",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 19.4 Cardiac Physiology",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

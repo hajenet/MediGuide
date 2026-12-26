@@ -1,0 +1,101 @@
+{
+ "order": 6,
+ "id": "small-intestine",
+ "ko": "소장",
+ "en": "Small intestine",
+ "system": "소화기계",
+ "stage": "planned",
+ "line": "창자 벽에서 융모, 미세융모까지 확대하며 흡수되는 길을 봅니다.",
+ "structures": [
+  {
+   "id": "duodenum",
+   "ko": "샘창자",
+   "en": "Duodenum",
+   "parts": "duoden 열둘",
+   "desc": "담즙과 이자액이 들어오는 첫 부분입니다."
+  },
+  {
+   "id": "jejunum",
+   "ko": "빈창자",
+   "en": "Jejunum",
+   "parts": "jejun 빈",
+   "desc": "살아 있을 때 약 0.9m입니다."
+  },
+  {
+   "id": "ileum",
+   "ko": "돌창자",
+   "en": "Ileum",
+   "parts": "ile 돌창자",
+   "desc": "약 1.8m로 가장 길고 막창자로 이어집니다."
+  },
+  {
+   "id": "circular-folds",
+   "ko": "돌림주름",
+   "en": "Circular folds",
+   "parts": "circul 둥근",
+   "desc": "미즙을 나선으로 돌게 해 흡수할 시간을 늘립니다."
+  },
+  {
+   "id": "villus",
+   "ko": "융모",
+   "en": "Villus",
+   "parts": "vill 털",
+   "desc": "0.5~1mm 돌기로 모세혈관과 암죽관이 들어 있습니다."
+  },
+  {
+   "id": "microvilli",
+   "ko": "미세융모",
+   "en": "Microvilli",
+   "parts": "micro 작은 + villi 융모",
+   "desc": "약 1µm 돌기로 솔가장자리를 이룹니다."
+  },
+  {
+   "id": "lacteal",
+   "ko": "암죽관",
+   "en": "Lacteal",
+   "parts": "lact 젖",
+   "desc": "지방 분해산물을 흡수하는 림프관입니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "segmentation",
+   "ko": "분절운동",
+   "desc": "고리 모양 수축이 미즙을 앞뒤로 섞습니다."
+  },
+  {
+   "id": "peristalsis",
+   "ko": "연동운동",
+   "desc": "수축 물결이 내용물을 앞으로 보냅니다."
+  },
+  {
+   "id": "absorption",
+   "ko": "흡수",
+   "desc": "당과 아미노산은 모세혈관으로, 지방 분해산물은 암죽관으로 갑니다."
+  }
+ ],
+ "visual": {
+  "view": "창자 고리 → 주름 → 융모 → 미세융모 확대",
+  "technique": "SVG 단계 확대, 융모는 Three.js 인스턴싱",
+  "must": [
+   "분절운동과 연동운동이 구별된다",
+   "당과 지방의 길이 다르다"
+  ],
+  "simplified": [
+   "확대 배율은 장면마다 글로 표시한다"
+  ]
+ },
+ "mistakes": [
+  "분절운동은 섞는 움직임이고 앞으로 보내는 것은 주로 연동운동이다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.5 The Small and Large Intestines",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

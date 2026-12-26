@@ -1,0 +1,8 @@
+:root {
+  --ground: #fff; --ink: #12302D; --ink-soft: #4C6462; --line: #C5D5D1; --tint: #E8F1EE;
+  --drape: #0E5A52; --drape-deep: #0A443E; --on-drape: #F1FAF7; --pick: #FFD75E; --wrong: #A62A20;
+  --artery: #B5251F; --vein: #33479F;
+  --t1: .875rem; --t2: 1rem; --t3: 1.25rem; --t4: 1.75rem; --t5: clamp(2.1rem, 4.6vw, 3.6rem);
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 72px;
+  --corner: 4px; --press: 44px; --quick: .2s ease-out;
+}

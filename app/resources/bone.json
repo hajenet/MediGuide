@@ -1,0 +1,113 @@
+{
+ "order": 8,
+ "id": "bone",
+ "ko": "뼈와 관절",
+ "en": "Bone and joint",
+ "system": "근골격계",
+ "stage": "planned",
+ "line": "단단한 겉과 스펀지 같은 속, 그리고 관절이 부드럽게 움직이는 이유를 봅니다.",
+ "structures": [
+  {
+   "id": "diaphysis",
+   "ko": "뼈몸통",
+   "en": "Diaphysis",
+   "parts": "dia 사이 + physis 자람",
+   "desc": "긴뼈의 가운데 관 부분입니다."
+  },
+  {
+   "id": "epiphysis",
+   "ko": "뼈끝",
+   "en": "Epiphysis",
+   "parts": "epi 위 + physis 자람",
+   "desc": "해면뼈로 차 있고 적색골수가 있습니다."
+  },
+  {
+   "id": "compact",
+   "ko": "치밀뼈",
+   "en": "Compact bone",
+   "parts": "compact 촘촘한",
+   "desc": "바깥의 단단한 뼈입니다."
+  },
+  {
+   "id": "spongy",
+   "ko": "해면뼈",
+   "en": "Spongy bone",
+   "parts": "spong 스펀지",
+   "desc": "잔기둥이 그물처럼 얽힌 뼈입니다."
+  },
+  {
+   "id": "medullary-cavity",
+   "ko": "골수공간",
+   "en": "Medullary cavity",
+   "parts": "medull 속",
+   "desc": "황색골수가 들어 있습니다."
+  },
+  {
+   "id": "periosteum",
+   "ko": "뼈막",
+   "en": "Periosteum",
+   "parts": "peri 둘레 + oste 뼈",
+   "desc": "혈관과 신경이 있고 힘줄과 인대가 붙습니다."
+  },
+  {
+   "id": "articular-cartilage",
+   "ko": "관절연골",
+   "en": "Articular cartilage",
+   "parts": "articul 관절",
+   "desc": "뼈가 맞닿는 면을 덮어 마찰을 막습니다."
+  },
+  {
+   "id": "synovial-fluid",
+   "ko": "윤활액",
+   "en": "Synovial fluid",
+   "parts": "synov 윤활액",
+   "desc": "관절안을 채워 마찰을 줄입니다."
+  },
+  {
+   "id": "ligament",
+   "ko": "인대",
+   "en": "Ligament",
+   "parts": "lig 묶다",
+   "desc": "뼈와 뼈를 잇고 지나친 움직임을 막습니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "hinge",
+   "ko": "경첩관절 굽힘",
+   "desc": "무릎과 팔꿉처럼 한 축으로 굽히고 폅니다."
+  },
+  {
+   "id": "remodel",
+   "ko": "뼈 재형성",
+   "desc": "뼈파괴세포가 녹이고 뼈모세포가 새로 만듭니다."
+  }
+ ],
+ "visual": {
+  "view": "긴뼈 단면과 무릎 관절",
+  "technique": "Three.js 단면 회전, 관절은 SVG",
+  "must": [
+   "연골끼리 맞닿고 뼈는 직접 닿지 않는다"
+  ],
+  "simplified": [
+   "재형성은 시간을 크게 압축한다"
+  ]
+ },
+ "mistakes": [
+  "뼈는 멈춘 구조물이 아니라 계속 바뀌는 살아 있는 조직이다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 6.3 Bone Structure",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 9.4 Synovial Joints",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

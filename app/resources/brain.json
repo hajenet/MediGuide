@@ -1,0 +1,102 @@
+{
+ "order": 9,
+ "id": "brain",
+ "ko": "뇌",
+ "en": "Brain",
+ "system": "신경계",
+ "stage": "planned",
+ "line": "손을 뻗는 짧은 순간에 어느 영역이 이어서 일하는지 봅니다.",
+ "structures": [
+  {
+   "id": "frontal",
+   "ko": "이마엽",
+   "en": "Frontal lobe",
+   "parts": "front 이마",
+   "desc": "계획과 수의운동에 관여합니다."
+  },
+  {
+   "id": "parietal",
+   "ko": "마루엽",
+   "en": "Parietal lobe",
+   "parts": "pariet 벽",
+   "desc": "몸감각을 처리합니다."
+  },
+  {
+   "id": "temporal",
+   "ko": "관자엽",
+   "en": "Temporal lobe",
+   "parts": "tempor 관자놀이",
+   "desc": "청각과 기억에 관여합니다."
+  },
+  {
+   "id": "occipital",
+   "ko": "뒤통수엽",
+   "en": "Occipital lobe",
+   "parts": "occipit 뒤통수",
+   "desc": "시각을 처리합니다."
+  },
+  {
+   "id": "cerebellum",
+   "ko": "소뇌",
+   "en": "Cerebellum",
+   "parts": "cerebell 작은 뇌",
+   "desc": "움직임을 비교하고 조정합니다."
+  },
+  {
+   "id": "brain-stem",
+   "ko": "뇌줄기",
+   "en": "Brain stem",
+   "parts": "stem 줄기",
+   "desc": "대뇌와 척수를 잇습니다."
+  },
+  {
+   "id": "corpus-callosum",
+   "ko": "뇌들보",
+   "en": "Corpus callosum",
+   "parts": "corpus 몸 + callos 단단한",
+   "desc": "좌우 대뇌반구를 잇는 백색질입니다."
+  },
+  {
+   "id": "central-sulcus",
+   "ko": "중심고랑",
+   "en": "Central sulcus",
+   "parts": "sulc 고랑",
+   "desc": "이마엽과 마루엽의 경계입니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "signal",
+   "ko": "신호의 이동",
+   "desc": "보기 → 계획 → 운동 명령 → 감각 되먹임 순으로 강조합니다."
+  },
+  {
+   "id": "crossing",
+   "ko": "교차 지배",
+   "desc": "한쪽 대뇌반구가 주로 반대쪽 몸을 움직입니다."
+  }
+ ],
+ "visual": {
+  "view": "왼쪽 옆면과 가운데 단면",
+  "technique": "Three.js 뇌 표면, 영역 강조와 신경 신호 입자",
+  "must": [
+   "중심고랑 앞은 운동, 뒤는 감각"
+  ],
+  "simplified": [
+   "한 기능에 여러 영역이 함께 일한다는 점을 글로 밝힌다"
+  ]
+ },
+ "mistakes": [
+  "뇌의 일부만 쓴다는 말은 사실이 아니다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 13.2 The Central Nervous System",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}

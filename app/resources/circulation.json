@@ -1,0 +1,101 @@
+{
+ "order": 2,
+ "id": "circulation",
+ "ko": "혈액의 흐름",
+ "en": "Circulation",
+ "system": "순환기계",
+ "stage": "planned",
+ "line": "피 한 방울이 폐와 온몸을 도는 두 개의 길을 따라갑니다.",
+ "structures": [
+  {
+   "id": "pulmonary-circuit",
+   "ko": "폐순환",
+   "en": "Pulmonary circuit",
+   "parts": "pulmon 폐",
+   "desc": "오른심실에서 폐를 거쳐 왼심방으로 돌아오는 길입니다."
+  },
+  {
+   "id": "systemic-circuit",
+   "ko": "온몸순환",
+   "en": "Systemic circuit",
+   "parts": "system 전체 계통",
+   "desc": "왼심실에서 온몸을 거쳐 오른심방으로 돌아오는 길입니다."
+  },
+  {
+   "id": "artery",
+   "ko": "동맥",
+   "en": "Artery",
+   "parts": "arteri 동맥",
+   "desc": "심장에서 나가는 피가 흐릅니다."
+  },
+  {
+   "id": "capillary",
+   "ko": "모세혈관",
+   "en": "Capillary",
+   "parts": "capill 머리카락",
+   "desc": "조직과 산소, 영양분, 노폐물을 주고받습니다."
+  },
+  {
+   "id": "vein",
+   "ko": "정맥",
+   "en": "Vein",
+   "parts": "ven 정맥",
+   "desc": "심장으로 돌아가는 피가 흐릅니다."
+  },
+  {
+   "id": "portal-vein",
+   "ko": "간문맥",
+   "en": "Hepatic portal vein",
+   "parts": "hepat 간 + port 나르다",
+   "desc": "소화관에서 온 피를 심장이 아니라 먼저 간으로 보냅니다."
+  },
+  {
+   "id": "arch-branches",
+   "ko": "대동맥활의 세 가지",
+   "en": "Aortic arch branches",
+   "parts": "arch 활",
+   "desc": "팔머리동맥, 왼온목동맥, 왼빗장밑동맥이 차례로 갈라집니다."
+  }
+ ],
+ "motion": [
+  {
+   "id": "loop",
+   "ko": "두 순환의 동시 진행",
+   "desc": "좌우 심실이 동시에 내보내므로 두 길의 피가 함께 움직입니다."
+  },
+  {
+   "id": "exchange",
+   "ko": "모세혈관 교환",
+   "desc": "폐에서는 산소를 받고, 조직에서는 산소를 내줍니다."
+  },
+  {
+   "id": "portal",
+   "ko": "간문맥 우회",
+   "desc": "소화관의 피가 간을 거친 뒤 아래대정맥으로 갑니다."
+  }
+ ],
+ "visual": {
+  "view": "폐를 위, 온몸을 아래에 둔 8자 순환도",
+  "technique": "SVG 경로 위의 적혈구, 경로 전환은 d3-interpolate",
+  "must": [
+   "폐에서만 파랑에서 빨강으로 바뀐다",
+   "간문맥이 간을 거친다"
+  ],
+  "simplified": [
+   "혈관 수와 길이는 실제 비율이 아니다"
+  ]
+ },
+ "mistakes": [
+  "동맥혈과 동맥을 같은 말로 쓰지 않는다."
+ ],
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 20.5 Circulatory Pathways",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}
