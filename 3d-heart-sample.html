@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGuide 3D Heart Sample</title>
+    <style>
+        :root {
+            --ink: #172033;
+            --muted: #657386;
+            --surface: rgba(255, 255, 255, 0.92);
+            --line: #d8e0eb;
+            --blue: #2d6cdf;
+            --red: #c83b3b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding-bottom: 34px;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: #eef3f8;
+        }
+
+        #scene {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+
+        .topbar {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .title {
+            max-width: min(520px, 100%);
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: 0 8px 20px rgba(23, 32, 51, 0.12);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            letter-spacing: 0;
+        }
+
+        .title p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            pointer-events: auto;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button.primary {
+            border-color: var(--blue);
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .labels {
+            position: fixed;
+            left: 16px;
+            bottom: 60px;
+            z-index: 2;
+            display: grid;
+            gap: 8px;
+            width: min(280px, calc(100% - 32px));
+            pointer-events: none;
+        }
+
+        .label {
+            padding: 9px 11px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(23, 32, 51, 0.1);
+        }
+
+        .warning {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10;
+            margin: 0;
+            padding: 6px 12px;
+            border-top: 1px solid #f0b7b7;
+            background: rgba(255, 245, 245, 0.96);
+            color: #9f1f1f;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .error {
+            position: fixed;
+            inset: 0;
+            display: none;
+            place-items: center;
+            padding: 24px;
+            background: #fff;
+            color: var(--red);
+            font-weight: 700;
+            text-align: center;
+            z-index: 3;
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+            }
+
+            .labels {
+                left: 10px;
+                bottom: 58px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="scene" aria-label="Rotating simplified 3D heart diagram"></canvas>
+
+    <div class="topbar">
+        <section class="title">
+            <h1>3D Heart Structure Sample</h1>
+            <p>Original simplified 3D diagram for anatomy vocabulary practice.</p>
+        </section>
+        <nav class="actions" aria-label="Sample navigation">
+            <a class="button" href="./index.html">Quiz Home</a>
+            <a class="button" href="./image-quiz-example.html">Image Quiz</a>
+            <button class="button primary" id="toggleMotion" type="button">Pause</button>
+        </nav>
+    </div>
+
+    <div class="labels" aria-label="Visible labels">
+        <div class="label">Aorta</div>
+        <div class="label">Pulmonary artery</div>
+        <div class="label">Left / right ventricles</div>
+    </div>
+
+    <p class="warning">
+        Caution: This AI-assisted simplified model is for education only, not clinical reference. MediGuide does not provide medical advice, diagnosis, treatment, or clinical decision support.
+    </p>
+    <div class="error" id="errorBox">3D sample could not load. Check the network connection for the Three.js module.</div>
+
+    <script type="module">
+        import * as THREE from "https://unpkg.com/three@0.164.1/build/three.module.js";
+
+        const canvas = document.getElementById("scene");
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xeef3f8);
+
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+        camera.position.set(0, 1.2, 7);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const heartMaterial = new THREE.MeshStandardMaterial({
+            color: 0xd94f5c,
+            roughness: 0.46,
+            metalness: 0.04
+        });
+        const darkMaterial = new THREE.MeshStandardMaterial({ color: 0xa93643, roughness: 0.55 });
+        const blueMaterial = new THREE.MeshStandardMaterial({ color: 0x3d7fd1, roughness: 0.4 });
+        const labelMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
+
+        function addBlob(x, y, z, sx, sy, sz, material) {
+            const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), material);
+            mesh.position.set(x, y, z);
+            mesh.scale.set(sx, sy, sz);
+            group.add(mesh);
+            return mesh;
+        }
+
+        function addTube(points, radius, material) {
+            const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+            const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, radius, 18, false), material);
+            group.add(mesh);
+            return mesh;
+        }
+
+        addBlob(-0.72, 0.62, 0, 0.72, 0.82, 0.58, heartMaterial);
+        addBlob(0.72, 0.62, 0, 0.72, 0.82, 0.58, heartMaterial);
+        addBlob(-0.5, -0.35, 0, 0.9, 1.18, 0.68, heartMaterial);
+        addBlob(0.55, -0.45, 0, 0.98, 1.28, 0.72, darkMaterial);
+
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.9, 1.35, 48), darkMaterial);
+        tip.position.set(0.08, -1.42, 0);
+        tip.rotation.z = Math.PI;
+        tip.scale.set(0.9, 1, 0.72);
+        group.add(tip);
+
+        addTube([[0.2, 1.15, 0], [0.5, 2.0, 0.05], [1.25, 2.35, 0.05]], 0.18, darkMaterial);
+        addTube([[0.58, 1.35, -0.08], [1.18, 1.83, -0.12], [1.85, 1.82, -0.12]], 0.14, darkMaterial);
+        addTube([[-0.36, 1.12, -0.08], [-0.95, 1.86, -0.12], [-1.82, 1.78, -0.12]], 0.16, blueMaterial);
+        addTube([[-0.8, 0.92, 0.04], [-1.55, 1.05, 0.04], [-2.05, 0.72, 0.04]], 0.12, blueMaterial);
+
+        addBlob(1.25, 2.35, 0.05, 0.18, 0.18, 0.18, labelMaterial);
+        addBlob(-1.82, 1.78, -0.12, 0.16, 0.16, 0.16, labelMaterial);
+        addBlob(0.55, -0.45, 0.74, 0.14, 0.14, 0.14, labelMaterial);
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xaab7c7, 2.3));
+        const key = new THREE.DirectionalLight(0xffffff, 2.2);
+        key.position.set(3, 5, 4);
+        scene.add(key);
+
+        let rotating = true;
+
+        function resize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            renderer.setSize(width, height, false);
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (rotating) {
+                group.rotation.y += 0.008;
+                group.rotation.x = Math.sin(Date.now() * 0.001) * 0.08;
+            }
+            renderer.render(scene, camera);
+        }
+
+        document.getElementById("toggleMotion").addEventListener("click", (event) => {
+            rotating = !rotating;
+            event.currentTarget.textContent = rotating ? "Pause" : "Resume";
+        });
+
+        window.addEventListener("resize", resize);
+        resize();
+        animate();
+    </script>
+    <script nomodule>
+        document.getElementById("errorBox").style.display = "grid";
+    </script>
+</body>
+</html>

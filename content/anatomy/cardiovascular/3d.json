@@ -1,0 +1,40 @@
+{
+  "id": "heart-basic-3d",
+  "categoryId": "cardiovascular",
+  "title": "Heart 3D Structure",
+  "shape": "heart",
+  "labels": [
+    {
+      "id": "chambers",
+      "term": "Chambers",
+      "hint": {
+        "en": "Atria and ventricles organize blood flow through the heart.",
+        "ko": "Atria와 ventricles는 heart 안의 blood flow를 정리합니다."
+      }
+    },
+    {
+      "id": "vessels",
+      "term": "Great vessels",
+      "hint": {
+        "en": "Large vessels connect the heart to pulmonary and systemic circulation.",
+        "ko": "Great vessels는 heart를 pulmonary circulation 및 systemic circulation과 연결합니다."
+      }
+    },
+    {
+      "id": "aorta",
+      "term": "Aorta",
+      "hint": {
+        "en": "The largest artery leaves the left ventricle and supplies systemic circulation.",
+        "ko": "Aorta는 left ventricle에서 나와 systemic circulation으로 blood를 보냅니다."
+      }
+    },
+    {
+      "id": "valves",
+      "term": "Valves",
+      "hint": {
+        "en": "Valve planes separate chambers and reduce backward flow during contraction.",
+        "ko": "Valves는 chambers 사이에서 backward flow를 줄입니다."
+      }
+    }
+  ]
+}

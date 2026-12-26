@@ -1,0 +1,92 @@
+{
+  "id": "kidney-basic-2d",
+  "categoryId": "urinary",
+  "title": "Urinary Basic Labels",
+  "shape": "kidneys",
+  "labels": [
+    {
+      "id": "right-kidney",
+      "term": "Right kidney",
+      "x": 72,
+      "y": 66,
+      "hint": {
+        "en": "Filters blood and helps produce urine.",
+        "ko": "blood를 여과하고 urine 생성에 관여합니다."
+      },
+      "tip": {
+        "en": "Kidney is everyday English. In medical terms, renal comes from Latin renes and nephro- comes from Greek nephros.",
+        "ko": "Kidney는 일상 영어입니다. 의학용어 renal은 라틴어 renes, nephro-는 그리스어 nephros에서 왔습니다."
+      }
+    },
+    {
+      "id": "left-kidney",
+      "term": "Left kidney",
+      "x": 148,
+      "y": 66,
+      "hint": {
+        "en": "Paired organ involved in fluid and waste regulation.",
+        "ko": "fluid와 waste 조절에 관여하는 한 쌍의 기관입니다."
+      },
+      "tip": {
+        "en": "Renal means related to the kidney.",
+        "ko": "Renal은 kidney와 관련된다는 뜻입니다."
+      }
+    },
+    {
+      "id": "bladder",
+      "term": "Bladder",
+      "x": 110,
+      "y": 132,
+      "hint": {
+        "en": "Stores urine before elimination.",
+        "ko": "배출 전 urine을 저장합니다."
+      },
+      "tip": {
+        "en": "Bladder originally means a flexible sac or pouch.",
+        "ko": "Bladder는 원래 유연한 주머니나 낭을 뜻합니다."
+      }
+    },
+    {
+      "id": "ureter",
+      "term": "Ureter",
+      "x": 93,
+      "y": 108,
+      "hint": {
+        "en": "Carries urine from the kidney to the bladder.",
+        "ko": "kidney에서 bladder로 urine을 운반합니다."
+      },
+      "tip": {
+        "en": "Ureter comes from Greek oureter, meaning urinary duct.",
+        "ko": "Ureter는 urinary duct를 뜻하는 그리스어 oureter에서 왔습니다."
+      }
+    },
+    {
+      "id": "urethra",
+      "term": "Urethra",
+      "x": 110,
+      "y": 160,
+      "hint": {
+        "en": "Carries urine from the bladder to outside the body.",
+        "ko": "bladder에서 몸 밖으로 urine을 운반합니다."
+      },
+      "tip": {
+        "en": "Urethra comes from Greek ourethra, meaning passage for urine.",
+        "ko": "Urethra는 urine passage를 뜻하는 그리스어 ourethra에서 왔습니다."
+      }
+    },
+    {
+      "id": "nephron",
+      "term": "Nephron",
+      "x": 136,
+      "y": 48,
+      "hint": {
+        "en": "Microscopic filtering unit of the kidney.",
+        "ko": "kidney의 미세 여과 단위입니다."
+      },
+      "tip": {
+        "en": "Nephron is built from Greek nephros, meaning kidney.",
+        "ko": "Nephron은 kidney를 뜻하는 그리스어 nephros에서 온 말입니다."
+      }
+    }
+  ]
+}

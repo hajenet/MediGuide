@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediGuide Quiz</title>
+  <meta name="description" content="Practice short medical English quizzes with instant feedback and local progress tracking.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="canonical" href="https://hajenet.github.io/MediGuide/pages/quiz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MediGuide">
+  <meta property="og:title" content="MediGuide Medical English Quiz">
+  <meta property="og:description" content="Practice medical abbreviations and terminology in short quiz sessions.">
+  <meta property="og:url" content="https://hajenet.github.io/MediGuide/pages/quiz.html">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/app.css">
+</head>
+<body>
+  <div class="app-frame">
+    <div data-shell></div>
+    <main class="app-main">
+      <header class="app-topbar">
+        <div>
+          <p class="eyebrow" data-page-subtitle>Quiz</p>
+          <h1 data-page-title>Quiz</h1>
+        </div>
+      </header>
+
+      <section class="panel" data-quiz-body>
+        <p class="eyebrow" data-quiz-progress>Question</p>
+        <h2 data-question>Loading...</h2>
+        <div class="quiz-options" data-options></div>
+        <p data-rationale></p>
+        <p class="insight-note" data-question-insight></p>
+        <div class="action-row">
+          <button class="button secondary" type="button" data-prev-question>Back</button>
+          <button class="button hidden" type="button" data-next-question>Next</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-quiz-result>
+        <p class="eyebrow">Session complete</p>
+        <h2 data-score>0%</h2>
+        <p data-summary></p>
+        <ul class="insight-list" data-insights></ul>
+        <div class="action-row">
+          <a class="button" href="./dashboard.html">Dashboard</a>
+          <a class="button secondary" href="./quiz.html?id=cardiovascular">Again</a>
+        </div>
+      </section>
+
+      <p data-page-error role="alert"></p>
+    </main>
+  </div>
+  <script type="module" src="../src/pages/quiz-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "id": "cardiovascular-basic",
+  "title": "Cardiovascular Basic",
+  "tier": "free",
+  "locale": "en",
+  "categoryId": "cardiovascular",
+  "questions": [
+    {
+      "id": "q-cv",
+      "categoryId": "cardiovascular",
+      "prompt": {
+        "en": "Which abbreviation means Cardiovascular?",
+        "ko": "Cardiovascular를 뜻하는 약어는 무엇인가요?"
+      },
+      "options": ["CV", "GS", "NS", "OS"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "CV stands for Cardiovascular and is used for heart and vessel-related topics.",
+        "ko": "CV는 Cardiovascular의 약어이며 heart와 vessel 관련 주제에 사용됩니다."
+      }
+    },
+    {
+      "id": "q-ekg",
+      "categoryId": "cardiovascular",
+      "prompt": {
+        "en": "Which abbreviation refers to an electrocardiogram?",
+        "ko": "electrocardiogram을 뜻하는 약어는 무엇인가요?"
+      },
+      "options": ["EEG", "EMG", "EKG", "ECHO"],
+      "answerIndex": 2,
+      "rationale": {
+        "en": "EKG or ECG records the electrical activity of the heart.",
+        "ko": "EKG 또는 ECG는 heart의 electrical activity를 기록합니다."
+      }
+    },
+    {
+      "id": "q-ami",
+      "categoryId": "cardiovascular",
+      "prompt": {
+        "en": "Which abbreviation means acute myocardial infarction?",
+        "ko": "acute myocardial infarction을 뜻하는 약어는 무엇인가요?"
+      },
+      "options": ["CHF", "AMI", "ASD", "VSD"],
+      "answerIndex": 1,
+      "rationale": {
+        "en": "AMI means Acute Myocardial Infarction, commonly called a heart attack.",
+        "ko": "AMI는 Acute Myocardial Infarction이며 흔히 heart attack이라고 부릅니다."
+      }
+    },
+    {
+      "id": "q-chf",
+      "categoryId": "cardiovascular",
+      "prompt": {
+        "en": "Which term describes chronic heart pump failure?",
+        "ko": "chronic heart pump failure를 설명하는 용어는 무엇인가요?"
+      },
+      "options": ["CHF", "PNA", "COPD", "UTI"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "CHF means congestive heart failure and is linked to reduced cardiac pumping function.",
+        "ko": "CHF는 congestive heart failure이며 cardiac pumping function 저하와 관련됩니다."
+      }
+    },
+    {
+      "id": "q-aorta",
+      "categoryId": "cardiovascular",
+      "prompt": {
+        "en": "Which vessel carries oxygenated blood from the left ventricle to the body?",
+        "ko": "left ventricle에서 body로 oxygenated blood를 보내는 vessel은 무엇인가요?"
+      },
+      "options": ["Vena cava", "Pulmonary artery", "Aorta", "Coronary sinus"],
+      "answerIndex": 2,
+      "rationale": {
+        "en": "The aorta receives blood from the left ventricle and distributes it to systemic circulation.",
+        "ko": "Aorta는 left ventricle에서 blood를 받아 systemic circulation으로 보냅니다."
+      }
+    },
+    {
+      "id": "q-valve",
+      "categoryId": "cardiovascular",
+      "prompt": {
+        "en": "What is the main role of heart valves?",
+        "ko": "heart valves의 주요 역할은 무엇인가요?"
+      },
+      "options": ["Make blood cells", "Prevent backflow", "Exchange oxygen", "Filter urine"],
+      "answerIndex": 1,
+      "rationale": {
+        "en": "Heart valves open and close to keep blood moving in one direction.",
+        "ko": "Heart valves는 열리고 닫히며 blood가 한 방향으로 흐르도록 돕습니다."
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+.structure-3d {
+  display: grid;
+  width: 220px;
+  height: 180px;
+  place-items: center;
+  perspective: 700px;
+}
+
+.structure-preview-labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.structure-preview-labels span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 10px;
+}
+
+.structure-core {
+  position: relative;
+  display: grid;
+  width: 136px;
+  height: 104px;
+  place-items: center;
+  border-radius: 44% 56% 50% 50%;
+  background: linear-gradient(135deg, #f48a9a, #b958d2 65%, #5f6fb5);
+  box-shadow: inset -18px -14px 22px rgba(0, 0, 0, 0.16), 0 18px 30px rgba(31, 111, 235, 0.18);
+  color: #fff;
+  text-align: center;
+  transform: rotateX(18deg) rotateY(-24deg);
+  animation: structure-spin 8s linear infinite;
+  padding: 14px;
+}
+
+.structure-core strong {
+  position: relative;
+  z-index: 2;
+}
+
+.structure-detail {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.28);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+
+.structure-detail.aorta {
+  top: -8px;
+  right: 24px;
+  z-index: 0;
+  transform: rotate(-14deg);
+  background: #b9212d;
+}
+
+.structure-detail.aorta::before {
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  width: 13px;
+  height: 42px;
+  border-radius: 999px;
+  background: #b9212d;
+  content: "";
+  transform: rotate(20deg);
+}
+
+.structure-detail.vessel-left {
+  top: 22px;
+  left: -34px;
+  background: #4e8ec4;
+}
+
+.structure-detail.vessel-right {
+  top: 20px;
+  right: -42px;
+  background: #4e8ec4;
+}
+
+.structure-detail.valve-plane {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  background: rgba(255, 225, 86, 0.9);
+  color: #111827;
+}
+
+.structure-3d.lungs .structure-core {
+  width: 150px;
+  border-radius: 42% 42% 55% 55%;
+  background: linear-gradient(135deg, #7fd0df, #2f7d8c);
+}
+
+.structure-3d.kidneys .structure-core {
+  background: linear-gradient(135deg, #9a88e8, #5f6fb5);
+}
+
+.structure-3d.locked .structure-core {
+  background: linear-gradient(135deg, #d8c9df, #8a5a83);
+}
+
+.structure-3d.reproductive .structure-core {
+  background: linear-gradient(135deg, #d88eb6, #8a5a83 62%, #6f9ccc);
+}
+
+@keyframes structure-spin {
+  0% { transform: rotateX(18deg) rotateY(-24deg); }
+  50% { transform: rotateX(18deg) rotateY(24deg); }
+  100% { transform: rotateX(18deg) rotateY(-24deg); }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "lung-basic-2d",
+  "categoryId": "respiratory",
+  "title": "Lung Basic Labels",
+  "shape": "lungs",
+  "labels": [
+    {
+      "id": "trachea",
+      "term": "Trachea",
+      "x": 110,
+      "y": 34,
+      "hint": {
+        "en": "Main airway that carries air toward the lungs.",
+        "ko": "lungs 방향으로 air를 보내는 main airway입니다."
+      },
+      "tip": {
+        "en": "Trachea comes from Greek trakhia, meaning rough artery.",
+        "ko": "Trachea는 rough artery를 뜻하는 그리스어 trakhia에서 왔습니다."
+      }
+    },
+    {
+      "id": "right-lung",
+      "term": "Right lung",
+      "x": 75,
+      "y": 92,
+      "hint": {
+        "en": "One of the paired organs used for gas exchange.",
+        "ko": "gas exchange에 관여하는 한 쌍의 기관 중 하나입니다."
+      }
+    },
+    {
+      "id": "left-lung",
+      "term": "Left lung",
+      "x": 145,
+      "y": 92,
+      "hint": {
+        "en": "The lung on the left side of the chest cavity.",
+        "ko": "chest cavity 왼쪽에 있는 lung입니다."
+      }
+    },
+    {
+      "id": "bronchus",
+      "term": "Bronchus",
+      "x": 86,
+      "y": 108,
+      "hint": {
+        "en": "A large airway branch entering the lung.",
+        "ko": "lung으로 들어가는 큰 airway branch입니다."
+      },
+      "tip": {
+        "en": "Bronchus comes from Greek bronkhos, meaning windpipe.",
+        "ko": "Bronchus는 windpipe를 뜻하는 그리스어 bronkhos에서 왔습니다."
+      }
+    },
+    {
+      "id": "alveoli",
+      "term": "Alveoli",
+      "x": 146,
+      "y": 124,
+      "hint": {
+        "en": "Tiny air sacs where gas exchange occurs.",
+        "ko": "gas exchange가 일어나는 작은 air sacs입니다."
+      },
+      "tip": {
+        "en": "Alveolus means small cavity or little hollow.",
+        "ko": "Alveolus는 작은 빈 공간 또는 작은 오목함을 뜻합니다."
+      }
+    },
+    {
+      "id": "diaphragm",
+      "term": "Diaphragm",
+      "x": 110,
+      "y": 154,
+      "hint": {
+        "en": "Main breathing muscle below the lungs.",
+        "ko": "lungs 아래에 있는 주요 breathing muscle입니다."
+      },
+      "tip": {
+        "en": "Diaphragm comes from Greek words meaning a partition or barrier.",
+        "ko": "Diaphragm은 partition 또는 barrier를 뜻하는 그리스어 계열에서 왔습니다."
+      }
+    }
+  ]
+}

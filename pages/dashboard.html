@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediGuide App</title>
+  <meta name="description" content="MediGuide dashboard for short medical English study sessions, progress tracking, and anatomy learning categories.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="canonical" href="https://hajenet.github.io/MediGuide/pages/dashboard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MediGuide">
+  <meta property="og:title" content="MediGuide App Dashboard">
+  <meta property="og:description" content="Start short medical English study sessions and track your learning progress.">
+  <meta property="og:url" content="https://hajenet.github.io/MediGuide/pages/dashboard.html">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/app.css">
+</head>
+<body>
+  <div class="app-frame">
+    <div data-shell></div>
+    <main class="app-main">
+      <header class="app-topbar">
+        <div>
+          <p class="eyebrow">Today</p>
+          <h1>Start a short study session</h1>
+        </div>
+        <a class="button" data-start-quiz href="./quiz.html?id=cardiovascular">Start Quiz</a>
+      </header>
+
+      <section class="grid two">
+        <article class="panel">
+          <p class="eyebrow">Today</p>
+          <h2>5 questions - Cardiovascular</h2>
+          <p>Quick medical English review for a focused session.</p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Progress</p>
+          <div class="metric-row" data-progress-metrics></div>
+        </article>
+      </section>
+
+      <section class="panel" style="margin-top: 14px;">
+        <div class="app-topbar">
+          <div>
+            <p class="eyebrow">1depth Category</p>
+            <h2>Choose a body system</h2>
+          </div>
+        </div>
+        <div class="grid three" data-category-grid></div>
+      </section>
+
+      <section class="panel" style="margin-top: 14px;">
+        <div class="app-topbar">
+          <div>
+            <p class="eyebrow">2depth Study Mode</p>
+            <h2 data-selected-category-title>Category</h2>
+          </div>
+          <span class="pill">Selected</span>
+        </div>
+        <p data-selected-category-subtitle></p>
+        <div class="grid three module-grid" data-module-grid></div>
+      </section>
+
+      <div data-ad-slot style="margin-top: 14px;"></div>
+
+      <p data-page-error role="alert"></p>
+    </main>
+  </div>
+  <script type="module" src="../src/pages/dashboard-page.js"></script>
+</body>
+</html>

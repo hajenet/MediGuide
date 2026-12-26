@@ -1,0 +1,193 @@
+{
+  "version": "0.1.0",
+  "scope": "prototype",
+  "questions": {
+    "q-cv": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.18,
+      "peerWrongRate": 0.22,
+      "commonWrongOption": "GS",
+      "insight": "Most learners answer this correctly. Missing it suggests basic abbreviation review."
+    },
+    "q-ekg": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.42,
+      "peerWrongRate": 0.39,
+      "commonWrongOption": "ECHO",
+      "insight": "Many learners confuse EKG with ECHO because both are cardiac tests."
+    },
+    "q-ami": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.36,
+      "peerWrongRate": 0.41,
+      "commonWrongOption": "CHF",
+      "insight": "AMI and CHF are often confused. Review acute events versus chronic failure."
+    },
+    "q-chf": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.33,
+      "peerWrongRate": 0.37,
+      "commonWrongOption": "PNA",
+      "insight": "CHF is a cardiovascular condition. Learners often confuse disease abbreviations across systems."
+    },
+    "q-aorta": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.27,
+      "peerWrongRate": 0.3,
+      "commonWrongOption": "Pulmonary artery",
+      "insight": "Aorta and pulmonary artery are both great vessels, but their oxygen status and destination differ."
+    },
+    "q-valve": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.21,
+      "peerWrongRate": 0.24,
+      "commonWrongOption": "Exchange oxygen",
+      "insight": "Valves are flow-control structures. Oxygen exchange belongs to the respiratory system."
+    },
+    "q-copd": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.44,
+      "peerWrongRate": 0.46,
+      "commonWrongOption": "ARDS",
+      "insight": "COPD is chronic, while ARDS is acute. Time course is the key clue."
+    },
+    "q-pna": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.24,
+      "peerWrongRate": 0.28,
+      "commonWrongOption": "PE",
+      "insight": "PNA is a common shorthand for pneumonia in many clinical notes."
+    },
+    "q-spo2": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.31,
+      "peerWrongRate": 0.34,
+      "commonWrongOption": "PaCO2",
+      "insight": "SpO2 is noninvasive oxygen saturation. PaCO2 is carbon dioxide pressure."
+    },
+    "q-asthma": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.25,
+      "peerWrongRate": 0.28,
+      "commonWrongOption": "COPD",
+      "insight": "Asthma and COPD both involve airflow, but asthma is often linked with reversible narrowing."
+    },
+    "q-bronchus": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.3,
+      "peerWrongRate": 0.32,
+      "commonWrongOption": "Trachea",
+      "insight": "Trachea is the main airway; bronchus is a large branch entering the lungs."
+    },
+    "q-alveoli": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.37,
+      "peerWrongRate": 0.39,
+      "commonWrongOption": "Bronchus",
+      "insight": "Alveoli are gas exchange sacs, while bronchi are conducting airways."
+    },
+    "q-uti": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.16,
+      "peerWrongRate": 0.2,
+      "commonWrongOption": "STI",
+      "insight": "UTI is usually an early urinary-system abbreviation learners should master."
+    },
+    "q-bun": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.38,
+      "peerWrongRate": 0.4,
+      "commonWrongOption": "BMI",
+      "insight": "BUN belongs with kidney function and metabolic waste assessment."
+    },
+    "q-cr": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.35,
+      "peerWrongRate": 0.37,
+      "commonWrongOption": "Troponin",
+      "insight": "Creatinine is renal-related. Troponin is usually cardiac-related."
+    },
+    "q-ureter": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.29,
+      "peerWrongRate": 0.31,
+      "commonWrongOption": "Urethra",
+      "insight": "Ureter and urethra are commonly confused. Direction of urine flow is the key."
+    },
+    "q-urethra": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.32,
+      "peerWrongRate": 0.35,
+      "commonWrongOption": "Ureter",
+      "insight": "The urethra carries urine out from the bladder."
+    },
+    "q-nephron": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.41,
+      "peerWrongRate": 0.43,
+      "commonWrongOption": "Neuron",
+      "insight": "Nephron and neuron look similar, but nephron is kidney-related."
+    },
+    "q-uterus": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.22,
+      "peerWrongRate": 0.25,
+      "commonWrongOption": "Ovary",
+      "insight": "Uterus and ovary are both reproductive terms, but their roles differ."
+    },
+    "q-ovary": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.24,
+      "peerWrongRate": 0.27,
+      "commonWrongOption": "Cervix",
+      "insight": "Ovary is linked to ova and hormone production."
+    },
+    "q-fallopian": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.39,
+      "peerWrongRate": 0.42,
+      "commonWrongOption": "Renal pelvis",
+      "insight": "Fallopian tube belongs to reproductive anatomy, not urinary anatomy."
+    },
+    "q-testis": {
+      "difficulty": "beginner",
+      "globalWrongRate": 0.21,
+      "peerWrongRate": 0.24,
+      "commonWrongOption": "Prostate",
+      "insight": "Testis and prostate are different male reproductive structures."
+    },
+    "q-prostate": {
+      "difficulty": "intermediate",
+      "globalWrongRate": 0.34,
+      "peerWrongRate": 0.37,
+      "commonWrongOption": "Adrenal gland",
+      "insight": "The prostate is anatomically below the bladder."
+    }
+  },
+  "category": {
+    "cardiovascular": {
+      "globalAccuracy": 0.72,
+      "peerAccuracy": 0.7,
+      "mostMissed": ["q-ekg", "q-ami", "q-chf", "q-aorta"],
+      "message": "Cardiovascular learners most often miss cardiac tests, acute events, and great-vessel direction."
+    },
+    "respiratory": {
+      "globalAccuracy": 0.69,
+      "peerAccuracy": 0.67,
+      "mostMissed": ["q-copd", "q-alveoli", "q-spo2", "q-bronchus"],
+      "message": "Respiratory learners often confuse airway branches, gas exchange sacs, and gas measures."
+    },
+    "urinary": {
+      "globalAccuracy": 0.74,
+      "peerAccuracy": 0.71,
+      "mostMissed": ["q-nephron", "q-bun", "q-cr", "q-urethra"],
+      "message": "Urinary learners often confuse ureter, urethra, and kidney-related lab terms."
+    },
+    "reproductive": {
+      "globalAccuracy": 0.68,
+      "peerAccuracy": 0.66,
+      "mostMissed": ["q-fallopian", "q-prostate", "q-ovary"],
+      "message": "Reproductive learners often need help separating organ names from nearby urinary structures."
+    }
+  }
+}

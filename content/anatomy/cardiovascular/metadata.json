@@ -1,0 +1,10 @@
+{
+  "id": "heart-basic",
+  "categoryId": "cardiovascular",
+  "title": "Heart Basic",
+  "sourceType": "direct-authored",
+  "license": "Project-owned educational diagram",
+  "aiAssisted": true,
+  "reviewStatus": "draft",
+  "riskNote": "MVP sample only. Not for diagnosis or clinical training."
+}

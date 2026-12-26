@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGuide Image Quiz Example</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --surface: #ffffff;
+            --ink: #1d2633;
+            --muted: #657386;
+            --line: #d9e1ec;
+            --blue: #2d6cdf;
+            --green: #15875b;
+            --red: #c83b3b;
+            --heart: #e95d5d;
+            --heart-dark: #bd3f46;
+            --vessel-blue: #4b8ddb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding-bottom: 34px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        main {
+            width: min(980px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+            letter-spacing: 0;
+        }
+
+        .lead {
+            margin: 0 0 24px;
+            color: var(--muted);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .svg-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            width: 100%;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .hotspot {
+            cursor: pointer;
+        }
+
+        .hotspot circle {
+            fill: #fff;
+            stroke: var(--blue);
+            stroke-width: 3;
+        }
+
+        .hotspot text {
+            fill: var(--blue);
+            font-weight: 700;
+            font-size: 18px;
+            text-anchor: middle;
+            dominant-baseline: middle;
+            pointer-events: none;
+        }
+
+        .hotspot.correct circle {
+            fill: #e8f8ef;
+            stroke: var(--green);
+        }
+
+        .hotspot.correct text {
+            fill: var(--green);
+        }
+
+        .hotspot.wrong circle {
+            fill: #fff1f1;
+            stroke: var(--red);
+        }
+
+        .hotspot.wrong text {
+            fill: var(--red);
+        }
+
+        .question {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .target {
+            margin: 0 0 16px;
+            font-size: 1.55rem;
+            font-weight: 700;
+        }
+
+        .target small {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .feedback {
+            min-height: 44px;
+            margin: 12px 0 0;
+            font-weight: 700;
+        }
+
+        .feedback.ok {
+            color: var(--green);
+        }
+
+        .feedback.no {
+            color: var(--red);
+        }
+
+        button {
+            width: 100%;
+            min-height: 44px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            margin-top: 10px;
+            background: #eef3fb;
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        .score {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .license {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .medical-warning {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10;
+            margin: 0;
+            padding: 6px 12px;
+            border-top: 1px solid #f0b7b7;
+            background: rgba(255, 245, 245, 0.96);
+            color: #9f1f1f;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Heart Anatomy Label Quiz</h1>
+        <p class="lead">Click the correct part of the SVG heart diagram for the English term shown.</p>
+
+        <div class="layout">
+            <section class="panel" aria-label="Heart diagram">
+                <div class="svg-wrap">
+                    <svg viewBox="0 0 500 500" role="img" aria-labelledby="heartTitle heartDesc">
+                        <title id="heartTitle">Simplified heart anatomy diagram</title>
+                        <desc id="heartDesc">A simplified original SVG diagram with clickable labels for basic heart anatomy.</desc>
+
+                        <path d="M250 92 C238 52 184 46 154 80 C120 119 128 184 165 226 C196 260 223 283 250 326 C277 283 304 260 335 226 C372 184 380 119 346 80 C316 46 262 52 250 92 Z" fill="#f28b8b" stroke="#d95d64" stroke-width="6"/>
+                        <path d="M250 92 C262 52 316 46 346 80 C380 119 372 184 335 226 C304 260 277 283 250 326 Z" fill="#e95d5d" opacity="0.9"/>
+
+                        <ellipse cx="205" cy="190" rx="58" ry="76" fill="#ffb0a8" stroke="#d95d64" stroke-width="4"/>
+                        <ellipse cx="298" cy="190" rx="58" ry="76" fill="#ef6c70" stroke="#bd3f46" stroke-width="4"/>
+                        <ellipse cx="208" cy="295" rx="66" ry="92" fill="#f47b7f" stroke="#bd3f46" stroke-width="4"/>
+                        <ellipse cx="296" cy="298" rx="72" ry="100" fill="#d94d55" stroke="#a9363d" stroke-width="4"/>
+
+                        <path d="M252 84 C250 45 267 24 300 18 C324 15 348 22 371 40" fill="none" stroke="#d94d55" stroke-width="24" stroke-linecap="round"/>
+                        <path d="M302 74 C333 42 368 34 407 47" fill="none" stroke="#d94d55" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M201 80 C170 43 130 32 92 50" fill="none" stroke="#4b8ddb" stroke-width="20" stroke-linecap="round"/>
+                        <path d="M182 105 C142 96 109 104 80 129" fill="none" stroke="#4b8ddb" stroke-width="16" stroke-linecap="round"/>
+
+                        <path d="M250 132 L250 388" stroke="#8f3037" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M168 248 C205 230 235 230 250 254 C268 228 305 229 337 248" fill="none" stroke="#8f3037" stroke-width="5" stroke-linecap="round"/>
+
+                        <g class="hotspot" data-answer="Right atrium" tabindex="0" role="button" aria-label="Right atrium">
+                            <circle cx="205" cy="175" r="23"/>
+                            <text x="205" y="175">1</text>
+                        </g>
+                        <g class="hotspot" data-answer="Left atrium" tabindex="0" role="button" aria-label="Left atrium">
+                            <circle cx="300" cy="175" r="23"/>
+                            <text x="300" y="175">2</text>
+                        </g>
+                        <g class="hotspot" data-answer="Right ventricle" tabindex="0" role="button" aria-label="Right ventricle">
+                            <circle cx="205" cy="300" r="23"/>
+                            <text x="205" y="300">3</text>
+                        </g>
+                        <g class="hotspot" data-answer="Left ventricle" tabindex="0" role="button" aria-label="Left ventricle">
+                            <circle cx="300" cy="310" r="23"/>
+                            <text x="300" y="310">4</text>
+                        </g>
+                        <g class="hotspot" data-answer="Aorta" tabindex="0" role="button" aria-label="Aorta">
+                            <circle cx="337" cy="48" r="23"/>
+                            <text x="337" y="48">5</text>
+                        </g>
+                    </svg>
+                </div>
+                <p class="license">Image source: original simplified SVG created for MediGuide. Not a clinical reference image.</p>
+            </section>
+
+            <aside class="panel">
+                <p class="question">Find this structure:</p>
+                <p class="target" id="targetTerm">Left ventricle<small id="targetHint">Korean: 좌심실</small></p>
+                <button type="button" id="nextBtn">Next term</button>
+                <button type="button" class="secondary" id="resetBtn">Reset score</button>
+                <p class="feedback" id="feedback" aria-live="polite"></p>
+                <div class="score">
+                    <span>Correct: <strong id="correctCount">0</strong></span>
+                    <span>Total: <strong id="totalCount">0</strong></span>
+                </div>
+            </aside>
+        </div>
+
+        <p class="medical-warning">
+            Caution: MediGuide includes AI-assisted work and is an educational study aid. It does not provide medical advice, diagnosis, treatment, or clinical decision support.
+        </p>
+    </main>
+
+    <script>
+        const terms = [
+            { en: "Right atrium", ko: "우심방" },
+            { en: "Left atrium", ko: "좌심방" },
+            { en: "Right ventricle", ko: "우심실" },
+            { en: "Left ventricle", ko: "좌심실" },
+            { en: "Aorta", ko: "대동맥" }
+        ];
+
+        let currentTerm = terms[3];
+        let correct = 0;
+        let total = 0;
+
+        const targetTerm = document.getElementById("targetTerm");
+        const targetHint = document.getElementById("targetHint");
+        const feedback = document.getElementById("feedback");
+        const correctCount = document.getElementById("correctCount");
+        const totalCount = document.getElementById("totalCount");
+        const hotspots = Array.from(document.querySelectorAll(".hotspot"));
+
+        function pickNextTerm() {
+            const next = terms[Math.floor(Math.random() * terms.length)];
+            currentTerm = next;
+            targetTerm.firstChild.nodeValue = next.en;
+            targetHint.textContent = `Korean: ${next.ko}`;
+            feedback.textContent = "";
+            feedback.className = "feedback";
+            hotspots.forEach((spot) => {
+                spot.classList.remove("correct", "wrong");
+            });
+        }
+
+        function updateScore(isCorrect) {
+            total += 1;
+            if (isCorrect) {
+                correct += 1;
+            }
+            correctCount.textContent = String(correct);
+            totalCount.textContent = String(total);
+        }
+
+        function checkAnswer(spot) {
+            const selected = spot.dataset.answer;
+            const isCorrect = selected === currentTerm.en;
+            updateScore(isCorrect);
+            spot.classList.add(isCorrect ? "correct" : "wrong");
+            feedback.className = `feedback ${isCorrect ? "ok" : "no"}`;
+            feedback.textContent = isCorrect
+                ? `Correct. ${selected} is ${currentTerm.ko}.`
+                : `Try again. You selected ${selected}.`;
+        }
+
+        hotspots.forEach((spot) => {
+            spot.addEventListener("click", () => checkAnswer(spot));
+            spot.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    checkAnswer(spot);
+                }
+            });
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", pickNextTerm);
+        document.getElementById("resetBtn").addEventListener("click", () => {
+            correct = 0;
+            total = 0;
+            correctCount.textContent = "0";
+            totalCount.textContent = "0";
+            pickNextTerm();
+        });
+    </script>
+</body>
+</html>

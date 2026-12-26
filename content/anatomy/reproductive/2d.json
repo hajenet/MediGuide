@@ -1,0 +1,70 @@
+{
+  "id": "reproductive-basic-2d",
+  "categoryId": "reproductive",
+  "title": "Reproductive Basic Labels",
+  "shape": "reproductive",
+  "labels": [
+    {
+      "id": "uterus",
+      "term": "Uterus",
+      "x": 110,
+      "y": 96,
+      "hint": {
+        "en": "A muscular reproductive organ where pregnancy can develop.",
+        "ko": "pregnancy가 발달할 수 있는 근육성 reproductive organ입니다."
+      },
+      "tip": {
+        "en": "Uterus comes from Latin uterus, meaning womb.",
+        "ko": "Uterus는 womb를 뜻하는 라틴어 uterus에서 왔습니다."
+      }
+    },
+    {
+      "id": "ovary",
+      "term": "Ovary",
+      "x": 60,
+      "y": 72,
+      "hint": {
+        "en": "Produces ova and reproductive hormones.",
+        "ko": "ova와 reproductive hormones를 생성합니다."
+      },
+      "tip": {
+        "en": "Ovary comes from Latin ovum, meaning egg.",
+        "ko": "Ovary는 egg를 뜻하는 라틴어 ovum에서 왔습니다."
+      }
+    },
+    {
+      "id": "fallopian-tube",
+      "term": "Fallopian tube",
+      "x": 82,
+      "y": 62,
+      "hint": {
+        "en": "Connects the ovary region toward the uterus.",
+        "ko": "ovary 주변과 uterus 방향을 연결합니다."
+      }
+    },
+    {
+      "id": "testis",
+      "term": "Testis",
+      "x": 154,
+      "y": 122,
+      "hint": {
+        "en": "Produces sperm cells and testosterone.",
+        "ko": "sperm cells와 testosterone을 생성합니다."
+      },
+      "tip": {
+        "en": "Testis comes from Latin testis, meaning witness.",
+        "ko": "Testis는 witness를 뜻하는 라틴어 testis에서 왔습니다."
+      }
+    },
+    {
+      "id": "prostate",
+      "term": "Prostate",
+      "x": 130,
+      "y": 118,
+      "hint": {
+        "en": "A gland located below the bladder in male reproductive anatomy.",
+        "ko": "male reproductive anatomy에서 bladder 아래에 위치한 gland입니다."
+      }
+    }
+  ]
+}

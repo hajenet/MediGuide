@@ -1,0 +1,79 @@
+{
+  "id": "reproductive-preview",
+  "title": "Reproductive Basics",
+  "tier": "premium",
+  "locale": "en",
+  "categoryId": "reproductive",
+  "questions": [
+    {
+      "id": "q-uterus",
+      "categoryId": "reproductive",
+      "prompt": {
+        "en": "Which term names the muscular organ where pregnancy develops?",
+        "ko": "pregnancy가 발달할 수 있는 근육성 기관을 뜻하는 용어는 무엇인가요?"
+      },
+      "options": ["Ovary", "Uterus", "Ureter", "Bladder"],
+      "answerIndex": 1,
+      "rationale": {
+        "en": "The uterus is a muscular reproductive organ where pregnancy can develop.",
+        "ko": "Uterus는 pregnancy가 발달할 수 있는 근육성 reproductive organ입니다."
+      }
+    },
+    {
+      "id": "q-ovary",
+      "categoryId": "reproductive",
+      "prompt": {
+        "en": "Which structure produces ova and reproductive hormones?",
+        "ko": "ova와 reproductive hormones를 만드는 구조는 무엇인가요?"
+      },
+      "options": ["Ovary", "Cervix", "Urethra", "Aorta"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "The ovaries produce ova and hormones such as estrogen and progesterone.",
+        "ko": "Ovaries는 ova와 estrogen, progesterone 같은 hormones를 생성합니다."
+      }
+    },
+    {
+      "id": "q-fallopian",
+      "categoryId": "reproductive",
+      "prompt": {
+        "en": "Which structure connects the ovary region toward the uterus?",
+        "ko": "ovary 주변과 uterus 방향을 연결하는 구조는 무엇인가요?"
+      },
+      "options": ["Fallopian tube", "Renal pelvis", "Bronchus", "Vena cava"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "The fallopian tube connects the ovary region with the uterus.",
+        "ko": "Fallopian tube는 ovary 주변과 uterus를 연결합니다."
+      }
+    },
+    {
+      "id": "q-testis",
+      "categoryId": "reproductive",
+      "prompt": {
+        "en": "Which term names the organ that produces sperm cells?",
+        "ko": "sperm cells를 만드는 기관을 뜻하는 용어는 무엇인가요?"
+      },
+      "options": ["Prostate", "Testis", "Kidney", "Bladder"],
+      "answerIndex": 1,
+      "rationale": {
+        "en": "The testis produces sperm cells and testosterone.",
+        "ko": "Testis는 sperm cells와 testosterone을 생성합니다."
+      }
+    },
+    {
+      "id": "q-prostate",
+      "categoryId": "reproductive",
+      "prompt": {
+        "en": "Which gland is located below the bladder in male reproductive anatomy?",
+        "ko": "male reproductive anatomy에서 bladder 아래에 있는 gland는 무엇인가요?"
+      },
+      "options": ["Thyroid", "Prostate", "Adrenal gland", "Appendix"],
+      "answerIndex": 1,
+      "rationale": {
+        "en": "The prostate is a gland below the bladder and around the urethral pathway.",
+        "ko": "Prostate는 bladder 아래, urethral pathway 주변에 있는 gland입니다."
+      }
+    }
+  ]
+}

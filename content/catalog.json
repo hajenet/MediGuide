@@ -1,0 +1,62 @@
+{
+  "version": "0.1.0",
+  "updatedAt": "2026-05-13",
+  "defaultLocale": "en",
+  "supportedLocales": ["en", "ko", "ja", "es", "de"],
+  "packs": [
+    {
+      "id": "cardiovascular-basic",
+      "title": "Cardiovascular Basic",
+      "tier": "free",
+      "path": "./packs/cardiovascular-basic.json"
+    },
+    {
+      "id": "respiratory-basic",
+      "title": "Respiratory Basic",
+      "tier": "free",
+      "path": "./packs/respiratory-basic.json"
+    },
+    {
+      "id": "urinary-basic",
+      "title": "Urinary Basic",
+      "tier": "free",
+      "path": "./packs/urinary-basic.json"
+    },
+    {
+      "id": "reproductive-preview",
+      "title": "Reproductive Basics",
+      "tier": "premium",
+      "path": "./packs/reproductive-preview.json"
+    }
+  ],
+  "anatomy": [
+    {
+      "id": "heart-basic",
+      "categoryId": "cardiovascular",
+      "tier": "free",
+      "mode": ["2d", "3d"],
+      "status": "sample"
+    },
+    {
+      "id": "lung-basic",
+      "categoryId": "respiratory",
+      "tier": "free",
+      "mode": ["2d", "3d"],
+      "status": "sample"
+    },
+    {
+      "id": "kidney-basic",
+      "categoryId": "urinary",
+      "tier": "free",
+      "mode": ["2d", "3d"],
+      "status": "sample"
+    },
+    {
+      "id": "reproductive-basic",
+      "categoryId": "reproductive",
+      "tier": "premium",
+      "mode": ["2d", "3d"],
+      "status": "ready"
+    }
+  ]
+}

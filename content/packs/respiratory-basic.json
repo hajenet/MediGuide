@@ -1,0 +1,93 @@
+{
+  "id": "respiratory-basic",
+  "title": "Respiratory Basic",
+  "tier": "free",
+  "locale": "en",
+  "categoryId": "respiratory",
+  "questions": [
+    {
+      "id": "q-copd",
+      "categoryId": "respiratory",
+      "prompt": {
+        "en": "Which abbreviation means chronic obstructive pulmonary disease?",
+        "ko": "chronic obstructive pulmonary disease를 뜻하는 약어는 무엇인가요?"
+      },
+      "options": ["ARDS", "CHF", "TB", "COPD"],
+      "answerIndex": 3,
+      "rationale": {
+        "en": "COPD is a chronic lung disease that obstructs airflow.",
+        "ko": "COPD는 airflow를 막는 chronic lung disease입니다."
+      }
+    },
+    {
+      "id": "q-pna",
+      "categoryId": "respiratory",
+      "prompt": {
+        "en": "Which abbreviation commonly means pneumonia?",
+        "ko": "pneumonia를 흔히 뜻하는 약어는 무엇인가요?"
+      },
+      "options": ["PE", "PNA", "PPH", "PVD"],
+      "answerIndex": 1,
+      "rationale": {
+        "en": "PNA is commonly used as an abbreviation for pneumonia.",
+        "ko": "PNA는 pneumonia의 약어로 자주 쓰입니다."
+      }
+    },
+    {
+      "id": "q-spo2",
+      "categoryId": "respiratory",
+      "prompt": {
+        "en": "Which term measures peripheral oxygen saturation?",
+        "ko": "peripheral oxygen saturation을 측정하는 용어는 무엇인가요?"
+      },
+      "options": ["SpO2", "PaCO2", "RR", "PEEP"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "SpO2 estimates blood oxygen saturation using pulse oximetry.",
+        "ko": "SpO2는 pulse oximetry로 blood oxygen saturation을 추정합니다."
+      }
+    },
+    {
+      "id": "q-asthma",
+      "categoryId": "respiratory",
+      "prompt": {
+        "en": "Which condition commonly involves airway narrowing and wheezing?",
+        "ko": "airway narrowing과 wheezing이 흔히 관련되는 condition은 무엇인가요?"
+      },
+      "options": ["Asthma", "AMI", "UTI", "BPH"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "Asthma commonly involves airway narrowing, inflammation, and wheezing.",
+        "ko": "Asthma는 airway narrowing, inflammation, wheezing과 관련됩니다."
+      }
+    },
+    {
+      "id": "q-bronchus",
+      "categoryId": "respiratory",
+      "prompt": {
+        "en": "Which term names a large airway branch entering the lungs?",
+        "ko": "lungs로 들어가는 큰 airway branch를 뜻하는 용어는 무엇인가요?"
+      },
+      "options": ["Bronchus", "Nephron", "Aorta", "Ureter"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "A bronchus is a major airway branch from the trachea into the lungs.",
+        "ko": "Bronchus는 trachea에서 lungs로 이어지는 주요 airway branch입니다."
+      }
+    },
+    {
+      "id": "q-alveoli",
+      "categoryId": "respiratory",
+      "prompt": {
+        "en": "Which structures are the main sites of gas exchange?",
+        "ko": "gas exchange의 주요 장소인 구조는 무엇인가요?"
+      },
+      "options": ["Alveoli", "Valves", "Ovaries", "Ureters"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "Alveoli are tiny air sacs where oxygen and carbon dioxide exchange occurs.",
+        "ko": "Alveoli는 oxygen과 carbon dioxide exchange가 일어나는 작은 air sacs입니다."
+      }
+    }
+  ]
+}

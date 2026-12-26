@@ -1,0 +1,92 @@
+{
+  "id": "heart-basic-2d",
+  "categoryId": "cardiovascular",
+  "title": "Heart Basic Labels",
+  "shape": "heart",
+  "labels": [
+    {
+      "id": "right-atrium",
+      "term": "Right atrium",
+      "x": 78,
+      "y": 64,
+      "hint": {
+        "en": "Receives deoxygenated blood from the body.",
+        "ko": "body에서 돌아온 deoxygenated blood를 받습니다."
+      },
+      "tip": {
+        "en": "Atrium comes from Latin atrium, meaning an entrance hall.",
+        "ko": "Atrium은 입구 공간을 뜻하는 라틴어 atrium에서 왔습니다."
+      }
+    },
+    {
+      "id": "left-atrium",
+      "term": "Left atrium",
+      "x": 142,
+      "y": 64,
+      "hint": {
+        "en": "Receives oxygenated blood from the lungs.",
+        "ko": "lungs에서 온 oxygenated blood를 받습니다."
+      },
+      "tip": {
+        "en": "Atrium suggests an entry chamber.",
+        "ko": "Atrium은 들어오는 방이라는 의미로 이해하면 쉽습니다."
+      }
+    },
+    {
+      "id": "ventricles",
+      "term": "Ventricles",
+      "x": 110,
+      "y": 118,
+      "hint": {
+        "en": "Lower chambers that pump blood out of the heart.",
+        "ko": "heart 밖으로 blood를 내보내는 아래쪽 chambers입니다."
+      },
+      "tip": {
+        "en": "Ventricle comes from Latin ventriculus, meaning small belly or small cavity.",
+        "ko": "Ventricle은 작은 배 또는 작은 공간을 뜻하는 라틴어 ventriculus에서 왔습니다."
+      }
+    },
+    {
+      "id": "aorta",
+      "term": "Aorta",
+      "x": 110,
+      "y": 26,
+      "hint": {
+        "en": "Main artery that carries oxygenated blood from the left ventricle to the body.",
+        "ko": "left ventricle에서 body로 oxygenated blood를 보내는 main artery입니다."
+      },
+      "tip": {
+        "en": "Aorta comes from Greek aeirein, meaning to lift or raise.",
+        "ko": "Aorta는 들어 올린다는 뜻의 그리스어 계열에서 온 말입니다."
+      }
+    },
+    {
+      "id": "pulmonary-artery",
+      "term": "Pulmonary artery",
+      "x": 151,
+      "y": 42,
+      "hint": {
+        "en": "Carries deoxygenated blood from the right ventricle toward the lungs.",
+        "ko": "right ventricle에서 lungs 방향으로 deoxygenated blood를 보냅니다."
+      },
+      "tip": {
+        "en": "Pulmonary means related to the lungs.",
+        "ko": "Pulmonary는 lungs와 관련된다는 뜻입니다."
+      }
+    },
+    {
+      "id": "vena-cava",
+      "term": "Vena cava",
+      "x": 61,
+      "y": 43,
+      "hint": {
+        "en": "Returns deoxygenated blood from the body to the right atrium.",
+        "ko": "body에서 right atrium으로 deoxygenated blood를 되돌립니다."
+      },
+      "tip": {
+        "en": "Vena cava means hollow vein in Latin.",
+        "ko": "Vena cava는 라틴어로 hollow vein이라는 뜻입니다."
+      }
+    }
+  ]
+}

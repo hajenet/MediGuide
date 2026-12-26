@@ -1,0 +1,48 @@
+{
+  "id": "reproductive-basic-3d",
+  "categoryId": "reproductive",
+  "title": "Reproductive 3D Structure",
+  "shape": "reproductive",
+  "labels": [
+    {
+      "id": "uterus-region",
+      "term": "Uterus",
+      "hint": {
+        "en": "Central muscular organ in female reproductive anatomy.",
+        "ko": "female reproductive anatomy의 중심 근육성 기관입니다."
+      }
+    },
+    {
+      "id": "ovary-region",
+      "term": "Ovary",
+      "hint": {
+        "en": "Paired organ associated with ova and reproductive hormones.",
+        "ko": "ova와 reproductive hormones와 관련된 한 쌍의 기관입니다."
+      }
+    },
+    {
+      "id": "tube-region",
+      "term": "Fallopian tube",
+      "hint": {
+        "en": "A pathway connecting the ovary region toward the uterus.",
+        "ko": "ovary 주변과 uterus 방향을 연결하는 pathway입니다."
+      }
+    },
+    {
+      "id": "testis-region",
+      "term": "Testis",
+      "hint": {
+        "en": "Organ associated with sperm cell and testosterone production.",
+        "ko": "sperm cell과 testosterone 생성과 관련된 기관입니다."
+      }
+    },
+    {
+      "id": "prostate-region",
+      "term": "Prostate",
+      "hint": {
+        "en": "Gland below the bladder in male reproductive anatomy.",
+        "ko": "male reproductive anatomy에서 bladder 아래에 있는 gland입니다."
+      }
+    }
+  ]
+}

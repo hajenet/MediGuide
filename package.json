@@ -1,0 +1,19 @@
+{
+  "name": "mediguide-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-project.js",
+    "validate:content": "node scripts/validate-content.js",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test --workers=1 --reporter=line",
+    "test:all": "npm run check && npm run validate:content && npm run test:unit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.1",
+    "axe-core": "^4.10.3",
+    "vitest": "^3.2.4"
+  }
+}

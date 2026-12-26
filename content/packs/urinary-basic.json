@@ -1,0 +1,93 @@
+{
+  "id": "urinary-basic",
+  "title": "Urinary Basic",
+  "tier": "free",
+  "locale": "en",
+  "categoryId": "urinary",
+  "questions": [
+    {
+      "id": "q-uti",
+      "categoryId": "urinary",
+      "prompt": {
+        "en": "Which abbreviation means urinary tract infection?",
+        "ko": "urinary tract infection을 뜻하는 약어는 무엇인가요?"
+      },
+      "options": ["ARF", "BPH", "STI", "UTI"],
+      "answerIndex": 3,
+      "rationale": {
+        "en": "UTI means Urinary Tract Infection.",
+        "ko": "UTI는 Urinary Tract Infection, 즉 요로감염을 뜻합니다."
+      }
+    },
+    {
+      "id": "q-bun",
+      "categoryId": "urinary",
+      "prompt": {
+        "en": "Which lab abbreviation is related to kidney function?",
+        "ko": "kidney function과 관련된 검사 약어는 무엇인가요?"
+      },
+      "options": ["BUN", "BMI", "BPM", "BLS"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "BUN means Blood Urea Nitrogen and is commonly used in renal assessment.",
+        "ko": "BUN은 Blood Urea Nitrogen이며 renal assessment에서 자주 쓰입니다."
+      }
+    },
+    {
+      "id": "q-cr",
+      "categoryId": "urinary",
+      "prompt": {
+        "en": "Which lab value is often used to assess renal function?",
+        "ko": "renal function 평가에 자주 쓰이는 검사값은 무엇인가요?"
+      },
+      "options": ["Creatinine", "Troponin", "Hemoglobin", "Albumin"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "Creatinine is commonly used with other findings to assess kidney function.",
+        "ko": "Creatinine은 다른 소견과 함께 kidney function 평가에 자주 사용됩니다."
+      }
+    },
+    {
+      "id": "q-ureter",
+      "categoryId": "urinary",
+      "prompt": {
+        "en": "Which structure carries urine from the kidney to the bladder?",
+        "ko": "kidney에서 bladder로 urine을 운반하는 구조는 무엇인가요?"
+      },
+      "options": ["Ureter", "Urethra", "Renal cortex", "Glomerulus"],
+      "answerIndex": 0,
+      "rationale": {
+        "en": "The ureter carries urine from each kidney to the bladder.",
+        "ko": "Ureter는 각 kidney에서 bladder로 urine을 운반합니다."
+      }
+    },
+    {
+      "id": "q-urethra",
+      "categoryId": "urinary",
+      "prompt": {
+        "en": "Which structure carries urine from the bladder to outside the body?",
+        "ko": "bladder에서 몸 밖으로 urine을 내보내는 구조는 무엇인가요?"
+      },
+      "options": ["Ureter", "Urethra", "Renal pelvis", "Nephron"],
+      "answerIndex": 1,
+      "rationale": {
+        "en": "The urethra is the tube that carries urine out from the bladder.",
+        "ko": "Urethra는 bladder에서 urine을 몸 밖으로 내보내는 통로입니다."
+      }
+    },
+    {
+      "id": "q-nephron",
+      "categoryId": "urinary",
+      "prompt": {
+        "en": "Which term names the kidney's microscopic filtering unit?",
+        "ko": "kidney의 미세 여과 단위를 뜻하는 용어는 무엇인가요?"
+      },
+      "options": ["Alveolus", "Neuron", "Nephron", "Valve"],
+      "answerIndex": 2,
+      "rationale": {
+        "en": "A nephron is the kidney's microscopic unit for filtration and urine formation.",
+        "ko": "Nephron은 filtration과 urine formation을 담당하는 kidney의 미세 단위입니다."
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediGuide 2D Anatomy</title>
+  <meta name="description" content="Preview 2D SVG anatomy label learning for medical English vocabulary.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="canonical" href="https://hajenet.github.io/MediGuide/pages/anatomy-2d.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MediGuide">
+  <meta property="og:title" content="MediGuide 2D Anatomy Quiz">
+  <meta property="og:description" content="Learn medical English terms with direct-authored 2D SVG anatomy diagrams.">
+  <meta property="og:url" content="https://hajenet.github.io/MediGuide/pages/anatomy-2d.html">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/app.css">
+</head>
+<body>
+  <div class="app-frame">
+    <div data-shell></div>
+    <main class="app-main">
+      <header class="app-topbar">
+        <div>
+          <p class="eyebrow">2D SVG Quiz</p>
+          <h1 data-page-title>2D Anatomy</h1>
+        </div>
+      </header>
+
+      <section class="study-canvas">
+        <div>
+          <div data-anatomy-canvas></div>
+          <h2>Label practice</h2>
+          <p data-page-subtitle></p>
+          <p class="insight-note">Selected: <span data-selected-label>Choose a label</span></p>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top: 14px;">
+        <p class="eyebrow">Practice</p>
+        <h2>Match English terms to the diagram</h2>
+        <div class="label-list" data-anatomy-labels></div>
+        <p data-anatomy-hint></p>
+        <button class="button secondary hidden" type="button" data-term-tip-button>Tip</button>
+        <p class="insight-note" data-term-tip></p>
+      </section>
+
+      <p data-page-error role="alert"></p>
+    </main>
+  </div>
+  <script type="module" src="../src/pages/anatomy-2d-page.js"></script>
+</body>
+</html>

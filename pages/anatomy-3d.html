@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediGuide 3D Anatomy</title>
+  <meta name="description" content="Practice 3D anatomy structure learning for medical English vocabulary.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="canonical" href="https://hajenet.github.io/MediGuide/pages/anatomy-3d.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MediGuide">
+  <meta property="og:title" content="MediGuide 3D Anatomy Learning">
+  <meta property="og:description" content="Connect medical English terms to simple 3D anatomy structures.">
+  <meta property="og:url" content="https://hajenet.github.io/MediGuide/pages/anatomy-3d.html">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/app.css">
+  <link rel="stylesheet" href="../styles/anatomy.css">
+</head>
+<body>
+  <div class="app-frame">
+    <div data-shell></div>
+    <main class="app-main">
+      <header class="app-topbar">
+        <div>
+          <p class="eyebrow">3D Structure</p>
+          <h1 data-page-title>3D Anatomy</h1>
+        </div>
+      </header>
+
+      <section class="study-canvas">
+        <div>
+          <div data-structure-stage></div>
+          <h2>3D structure practice</h2>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top: 14px;">
+        <p class="eyebrow">Practice</p>
+        <h2>Select a 3D structure term</h2>
+        <div class="label-list" data-structure-labels></div>
+        <p data-structure-hint></p>
+      </section>
+
+      <p data-page-error role="alert"></p>
+    </main>
+  </div>
+  <script type="module" src="../src/pages/anatomy-3d-page.js"></script>
+</body>
+</html>

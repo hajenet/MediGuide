@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cardiovascular",
+    "title": "Cardiovascular",
+    "titleKo": "순환기계",
+    "subtitle": {
+      "en": "Heart, vessels, blood flow",
+      "ko": "heart, vessels, blood flow 중심 학습"
+    },
+    "tier": "free",
+    "status": "ready",
+    "accent": "#d94f45",
+    "questionPack": "cardiovascular-basic",
+    "features": ["quiz", "2d", "3d"],
+    "estimatedMinutes": 8
+  },
+  {
+    "id": "respiratory",
+    "title": "Respiratory",
+    "titleKo": "호흡기계",
+    "subtitle": {
+      "en": "Airway, lung, gas exchange",
+      "ko": "airway, lung, gas exchange 중심 학습"
+    },
+    "tier": "free",
+    "status": "ready",
+    "accent": "#2f7d8c",
+    "questionPack": "respiratory-basic",
+    "features": ["quiz", "2d", "3d"],
+    "estimatedMinutes": 6
+  },
+  {
+    "id": "urinary",
+    "title": "Urinary",
+    "titleKo": "비뇨기계",
+    "subtitle": {
+      "en": "Kidney, bladder, urine flow",
+      "ko": "kidney, bladder, urine flow 중심 학습"
+    },
+    "tier": "free",
+    "status": "ready",
+    "accent": "#5f6fb5",
+    "questionPack": "urinary-basic",
+    "features": ["quiz", "2d", "3d"],
+    "estimatedMinutes": 6
+  },
+  {
+    "id": "reproductive",
+    "title": "Reproductive",
+    "titleKo": "생식기계",
+    "subtitle": {
+      "en": "Reproductive organs and basic terminology",
+      "ko": "reproductive organs와 기본 용어 학습"
+    },
+    "tier": "premium",
+    "status": "ready",
+    "accent": "#8a5a83",
+    "questionPack": "reproductive-preview",
+    "features": ["quiz", "2d", "3d"],
+    "estimatedMinutes": 10
+  }
+]

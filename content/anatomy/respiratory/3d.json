@@ -1,0 +1,48 @@
+{
+  "id": "lung-basic-3d",
+  "categoryId": "respiratory",
+  "title": "Lung 3D Structure",
+  "shape": "lungs",
+  "labels": [
+    {
+      "id": "airway",
+      "term": "Airway",
+      "hint": {
+        "en": "Air travels through branching tubes before reaching gas exchange areas.",
+        "ko": "Air는 branching tubes를 지나 gas exchange area로 이동합니다."
+      }
+    },
+    {
+      "id": "lobes",
+      "term": "Lobes",
+      "hint": {
+        "en": "Lung tissue is organized into lobes with different shapes and positions.",
+        "ko": "Lung tissue는 위치와 모양이 다른 lobes로 구성됩니다."
+      }
+    },
+    {
+      "id": "bronchus",
+      "term": "Bronchus",
+      "hint": {
+        "en": "A major airway branch that enters the lung.",
+        "ko": "lung으로 들어가는 주요 airway branch입니다."
+      }
+    },
+    {
+      "id": "alveoli",
+      "term": "Alveoli",
+      "hint": {
+        "en": "Tiny air sacs where oxygen and carbon dioxide exchange occurs.",
+        "ko": "oxygen과 carbon dioxide exchange가 일어나는 작은 air sacs입니다."
+      }
+    },
+    {
+      "id": "diaphragm",
+      "term": "Diaphragm",
+      "hint": {
+        "en": "A major breathing muscle below the lungs.",
+        "ko": "lungs 아래에 있는 주요 breathing muscle입니다."
+      }
+    }
+  ]
+}

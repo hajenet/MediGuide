@@ -1,0 +1,48 @@
+{
+  "id": "kidney-basic-3d",
+  "categoryId": "urinary",
+  "title": "Kidney 3D Structure",
+  "shape": "kidneys",
+  "labels": [
+    {
+      "id": "renal-body",
+      "term": "Kidney body",
+      "hint": {
+        "en": "Kidneys filter blood and support fluid balance.",
+        "ko": "Kidneys는 blood를 여과하고 fluid balance를 돕습니다."
+      }
+    },
+    {
+      "id": "ureter",
+      "term": "Ureter",
+      "hint": {
+        "en": "A tube that carries urine from each kidney to the bladder.",
+        "ko": "각 kidney에서 bladder로 urine을 운반하는 tube입니다."
+      }
+    },
+    {
+      "id": "bladder",
+      "term": "Bladder",
+      "hint": {
+        "en": "Stores urine before elimination.",
+        "ko": "배출 전 urine을 저장합니다."
+      }
+    },
+    {
+      "id": "bladder-path",
+      "term": "Urine pathway",
+      "hint": {
+        "en": "Urine moves from kidneys through ureters to the bladder.",
+        "ko": "Urine은 kidneys에서 ureters를 지나 bladder로 이동합니다."
+      }
+    },
+    {
+      "id": "urethra",
+      "term": "Urethra",
+      "hint": {
+        "en": "Carries urine out from the bladder.",
+        "ko": "bladder에서 urine을 몸 밖으로 내보냅니다."
+      }
+    }
+  ]
+}
