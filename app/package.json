@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/heavy.mjs \"tsc --noEmit && vite build\"",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test",
-    "check": "npm test && npm run build && npm run e2e",
+    "e2e": "node scripts/heavy.mjs \"playwright test\"",
+    "check": "node scripts/heavy.mjs \"npm test && npm run build && npm run e2e\"",
+    "queue": "node scripts/heavy.mjs --status",
     "review": "node ../.claude/skills/review-site/scripts/review.mjs"
   },
   "dependencies": {
