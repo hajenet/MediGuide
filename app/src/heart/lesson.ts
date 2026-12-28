@@ -1,3 +1,5 @@
+import type { Question } from '../lesson/types'
+
 export const explainPoints = [
   '오른쪽 심장은 폐로, 왼쪽 심장은 온몸으로 피를 보낸다',
   '심방에서 심실로 갈 때 방실판막, 심실에서 동맥으로 갈 때 반달판막을 지난다',
@@ -5,7 +7,6 @@ export const explainPoints = [
   '좌우 심장은 동시에 뛴다',
 ]
 export const explainModel = '온몸을 돌고 온 피는 대정맥을 거쳐 오른심방으로 들어오고, 삼첨판을 지나 오른심실로 갑니다. 심실이 수축하면 삼첨판이 닫히고 폐동맥판이 열려 피가 폐로 갑니다. 폐에서 산소를 받은 피는 폐정맥으로 왼심방에 돌아와 승모판을 지나 왼심실로 갑니다. 같은 순간 왼심실도 수축해 승모판이 닫히고 대동맥판이 열리며, 피가 대동맥으로 나가 온몸을 돕니다.'
-export type Question = { id: string; text: string; options: string[]; answer: number; why: string; time: number }
 export const questions: Question[] = [
   { id: 'q1', text: '심실이 막 수축하기 시작해 네 판막이 모두 닫혀 있습니다. 심실 속 피의 양은 어떻게 될까요?', options: ['줄어든다', '그대로다', '늘어난다'], answer: 1, why: '들어올 문과 나갈 문이 모두 닫혀 있어 양이 변하지 않습니다. 그래서 등용적 수축이라고 합니다.', time: 0.125 },
   { id: 'q2', text: '폐동맥에 흐르는 피는 어떤 피일까요?', options: ['산소가 많은 피', '산소가 적은 피'], answer: 1, why: '동맥은 심장에서 나가는 혈관이라는 뜻입니다. 폐동맥은 산소를 받으러 가는 피를 나릅니다.', time: 0.27 },

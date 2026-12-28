@@ -1,13 +1,15 @@
 // 한 박동을 시간의 순수 함수로 나타낸다. 단위는 초. 근거: resources/heart.json의 출처(OpenStax 19.3).
+import { ramp, wrapTo } from '../lib/clock'
 import { heart } from '../lib/topics'
+
+export { ramp }
 
 export const BEAT = 0.8
 const spans = [['atrial-systole', 0, 0.10], ['isovolumetric-contraction', 0.10, 0.15], ['ejection', 0.15, 0.37], ['isovolumetric-relaxation', 0.37, 0.44], ['filling', 0.44, BEAT]] as const
 export const PHASES = spans.map(([id, start, end]) => ({ id, start, end, ...pick(id) }))
 function pick(id: string) { const m = heart.motion.find(m => m.id === id)!; return { ko: m.ko, desc: m.desc } }
 
-export const wrap = (t: number) => ((t % BEAT) + BEAT) % BEAT
-export const ramp = (x: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u) }
+export const wrap = (t: number) => wrapTo(t, BEAT)
 export const phaseAt = (time: number) => { const t = wrap(time); return PHASES.find(p => t >= p.start && t < p.end) ?? PHASES[0] }
 
 const EDV = 130, SV = 70, KICK = 0.25

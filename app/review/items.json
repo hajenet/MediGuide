@@ -10,7 +10,7 @@
     "id": "topics",
     "title": "주제 목록",
     "question": "10개 주제와 상태 표시가 알맞나요?",
-    "recommend": "심장만 배울 수 있음으로 두고 나머지는 솔직하게 제작 중으로 표시합니다.",
+    "recommend": "심장과 폐만 배울 수 있음으로 두고 나머지는 솔직하게 제작 중으로 표시합니다.",
     "route": "#/",
     "highlight": ".topics"
   },
@@ -175,11 +175,123 @@
     ]
   },
   {
+    "id": "lung-in",
+    "title": "폐 보기: 들숨",
+    "question": "폐 그림의 품질이 심장과 같은 수준인가요?",
+    "recommend": "이 수준으로 나머지 장기를 만듭니다.",
+    "route": "#/lungs/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "1.2"
+      ]
+    ]
+  },
+  {
+    "id": "lung-out",
+    "title": "폐 보기: 날숨 끝",
+    "question": "앞 그림과 비교해 가로막과 폐의 크기 차이가 잘 보이나요?",
+    "recommend": "차이가 잘 보이도록 실제보다 크게 움직입니다.",
+    "route": "#/lungs/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "3.7"
+      ]
+    ]
+  },
+  {
+    "id": "lung-label",
+    "title": "폐 보기: 이름표",
+    "question": "이름표의 위치가 읽기 편한가요?",
+    "recommend": "처음에는 숨기고 버튼으로 켭니다.",
+    "route": "#/lungs/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "1.66"
+      ],
+      [
+        "click",
+        "text=이름표"
+      ]
+    ]
+  },
+  {
+    "id": "lung-gas",
+    "title": "폐포 확대: 가스 교환",
+    "question": "산소와 이산화탄소가 오가는 모습이 이해되나요?",
+    "recommend": "적혈구 색이 바뀌는 과정과 부분압 표를 함께 보여 줍니다.",
+    "route": "#/lungs/see",
+    "actions": [
+      [
+        "click",
+        "text=폐포 확대"
+      ],
+      [
+        "fill",
+        ".ecg input",
+        "0.8"
+      ]
+    ]
+  },
+  {
+    "id": "lung-route",
+    "title": "폐 따라가기",
+    "question": "산소가 되어 적혈구까지 가는 방식이 알맞나요?",
+    "recommend": "세기관지에 닿으면 그림이 폐포로 바뀝니다.",
+    "route": "#/lungs/route",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "0.8"
+      ],
+      [
+        "click",
+        "summary"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"주기관지\")"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"세기관지\")"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"폐포\")"
+      ]
+    ]
+  },
+  {
+    "id": "lung-terms",
+    "title": "폐 용어",
+    "question": "용어를 고르면 맞는 그림으로 바뀌는 방식이 편한가요?",
+    "recommend": "가슴 그림과 폐포 그림을 자동으로 오갑니다.",
+    "route": "#/lungs/terms",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "1.2"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"왼폐\")"
+      ]
+    ]
+  },
+  {
     "id": "topic",
     "title": "제작 중인 주제",
     "question": "그림이 없는 동안 정리한 자료를 먼저 보여 줘도 될까요?",
     "recommend": "제작 중임을 알리고 자료는 볼 수 있게 합니다.",
-    "route": "#/topic/lungs"
+    "route": "#/topic/liver"
   },
   {
     "id": "iv",
@@ -266,5 +378,39 @@
         ".picks button:text-is(\"대동맥판\")"
       ]
     ]
+  },
+  {
+    "id": "m-lung",
+    "title": "휴대폰: 폐 보기",
+    "question": "휴대폰에서도 폐와 조절 버튼이 보기 편한가요?",
+    "recommend": "그림은 위에 붙고 설명만 움직입니다.",
+    "route": "#/lungs/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "1.2"
+      ]
+    ],
+    "mobile": true
+  },
+  {
+    "id": "m-lung-gas",
+    "title": "휴대폰: 폐포 확대",
+    "question": "작은 화면에서도 기체가 구분되나요?",
+    "recommend": "색과 모양을 함께 다르게 했습니다.",
+    "route": "#/lungs/see",
+    "actions": [
+      [
+        "click",
+        "text=폐포 확대"
+      ],
+      [
+        "fill",
+        ".ecg input",
+        "0.8"
+      ]
+    ],
+    "mobile": true
   }
 ]

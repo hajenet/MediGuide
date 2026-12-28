@@ -14,7 +14,10 @@ const [name, ms] = process.argv.slice(2)
 appendFileSync('log.txt', name + '+ ')
 setTimeout(() => appendFileSync('log.txt', name + '- '), Number(ms))`)
 })
-afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }))
+// 강제 종료 시험에서 남은 자식이 끝날 때까지 폴더가 잠겨 있다. rmSync의 maxRetries는 이 경우 다시 시도하지 않았다
+afterAll(async () => {
+  for (let i = 0; ; i++) try { return rmSync(dir, { recursive: true, force: true }) } catch (e) { if (i > 30) throw e; await new Promise(r => setTimeout(r, 250)) }
+})
 
 function heavy(queue: string, args: string[], env: Record<string, string> = {}) {
   const base = { ...process.env }

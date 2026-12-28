@@ -8,4 +8,6 @@ export type Topic = {
 const files = import.meta.glob<Topic>('../../resources/*.json', { eager: true, import: 'default' })
 export const topics = Object.values(files).sort((a, b) => a.order - b.order)
 export const heart = topics.find(t => t.id === 'heart')!
-export const structure = (id: string) => heart.structures.find(s => s.id === id)!
+export const lungs = topics.find(t => t.id === 'lungs')!
+export const structureOf = (t: Topic, id: string) => t.structures.find(s => s.id === id)!
+export const structure = (id: string) => structureOf(heart, id)

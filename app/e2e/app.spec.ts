@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const SCREENS = ['', 'heart/see', 'heart/route', 'heart/terms', 'heart/explain', 'heart/check', 'topic/lungs', 'topic/arm-iv', 'sources', 'nothing']
+const SCREENS = ['', 'heart/see', 'heart/route', 'heart/terms', 'heart/explain', 'heart/check', 'lungs/see', 'lungs/route', 'lungs/terms', 'lungs/explain', 'lungs/check', 'topic/liver', 'topic/arm-iv', 'sources', 'nothing']
 const scrub = (p: Page) => p.getByRole('slider', { name: '심전도 시간 조절기' })
 const time = async (p: Page) => +(await scrub(p).inputValue())
 

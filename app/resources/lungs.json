@@ -4,7 +4,7 @@
  "ko": "폐",
  "en": "Lungs",
  "system": "호흡기계",
- "stage": "planned",
+ "stage": "ready",
  "line": "가로막이 내려가면 왜 공기가 들어오는지, 폐포에서 무엇이 오가는지 봅니다.",
  "structures": [
   {
@@ -12,14 +12,28 @@
    "ko": "기관",
    "en": "Trachea",
    "parts": "trache 기관",
-   "desc": "공기가 폐로 가는 큰 통로입니다."
+   "desc": "공기가 폐로 가는 큰 통로입니다. C자 모양 연골 16~20개가 받쳐 눌리지 않습니다."
+  },
+  {
+   "id": "carina",
+   "ko": "기관갈림",
+   "en": "Carina",
+   "parts": "carina 배의 용골",
+   "desc": "기관이 좌우 주기관지로 갈라지는 곳입니다. 이물질이 닿으면 강한 기침이 납니다."
   },
   {
    "id": "bronchus",
-   "ko": "기관지",
-   "en": "Bronchus",
+   "ko": "주기관지",
+   "en": "Main bronchus",
    "parts": "bronch 기관지",
-   "desc": "기관에서 좌우 폐로 갈라집니다."
+   "desc": "기관이 기관갈림에서 좌우로 나뉜 가지입니다. 오른쪽이 더 짧고 굵고 곧게 서 있습니다. 어른이 잘못 삼킨 이물질은 오른쪽에서 더 자주 발견됩니다."
+  },
+  {
+   "id": "bronchiole",
+   "ko": "세기관지",
+   "en": "Bronchiole",
+   "parts": "bronchi 기관지 + ole 작은",
+   "desc": "지름 약 1mm의 가는 가지입니다. 연골이 없고 벽의 근육이 굵기를 바꿉니다."
   },
   {
    "id": "right-lung",
@@ -40,7 +54,7 @@
    "ko": "가슴막",
    "en": "Pleura",
    "parts": "pleur 옆구리, 가슴막",
-   "desc": "폐를 싸는 두 겹의 막입니다."
+   "desc": "폐를 싸는 두 겹의 막입니다. 두 막 사이의 압력은 약 -4mmHg로 늘 폐포압보다 낮아 폐가 펴진 채로 있습니다."
   },
   {
    "id": "diaphragm",
@@ -61,42 +75,84 @@
    "ko": "폐포",
    "en": "Alveolus",
    "parts": "alveol 작은 공간",
-   "desc": "모세혈관과 기체를 주고받는 작은 주머니입니다."
+   "desc": "지름 약 0.2mm의 작은 공기주머니입니다. 모세혈관과 기체를 주고받습니다."
+  },
+  {
+   "id": "respiratory-membrane",
+   "ko": "호흡막",
+   "en": "Respiratory membrane",
+   "parts": "respirat 숨쉬다",
+   "desc": "폐포 벽과 모세혈관 벽이 맞닿은 막입니다. 두께가 약 0.5μm로 매우 얇아 기체가 쉽게 지나갑니다."
+  },
+  {
+   "id": "capillary",
+   "ko": "폐모세혈관",
+   "en": "Pulmonary capillary",
+   "parts": "capill 머리카락",
+   "desc": "폐포를 그물처럼 감싸는 가장 가는 혈관입니다. 산소가 적은 피가 들어와 많은 피가 되어 나갑니다."
+  },
+  {
+   "id": "red-cell",
+   "ko": "적혈구",
+   "en": "Red blood cell",
+   "parts": "erythro 붉은 + cyte 세포",
+   "desc": "산소를 헤모글로빈에 붙여 나르는 세포입니다."
   }
  ],
  "motion": [
   {
    "id": "inspiration",
    "ko": "들숨",
-   "desc": "가로막과 바깥갈비사이근이 수축해 가슴안이 넓어지고, 폐포압이 대기압보다 낮아져 공기가 들어옵니다."
+   "desc": "가로막과 바깥갈비사이근이 수축합니다. 가슴안이 넓어져 폐포압이 대기압보다 낮아지고 공기가 들어옵니다."
+  },
+  {
+   "id": "end-inspiration",
+   "ko": "들숨 끝",
+   "desc": "폐가 가장 커진 순간입니다. 폐포압이 대기압과 같아져 공기가 잠시 멈춥니다."
   },
   {
    "id": "expiration",
    "ko": "날숨",
-   "desc": "조용한 날숨은 근육이 이완하고 폐가 탄성으로 줄어들며 일어납니다."
+   "desc": "조용한 날숨은 근육이 이완하면 저절로 일어납니다. 폐가 탄성으로 줄어 폐포압이 대기압보다 높아지고 공기가 나갑니다."
+  },
+  {
+   "id": "end-expiration",
+   "ko": "날숨 끝",
+   "desc": "폐포압이 다시 대기압과 같아집니다. 폐에는 여전히 공기가 남아 있습니다."
   },
   {
    "id": "gas-exchange",
    "ko": "가스 교환",
-   "desc": "산소와 이산화탄소가 각각 부분압이 높은 곳에서 낮은 곳으로 확산합니다."
+   "desc": "산소와 이산화탄소가 각각 부분압이 높은 곳에서 낮은 곳으로 확산합니다. 숨을 내쉬는 동안에도 계속됩니다."
   }
  ],
  "visual": {
-  "view": "가슴 앞면과 폐포 확대 두 장면",
-  "technique": "가슴은 SVG, 폐포는 Three.js 투명 재질과 모세혈관",
+  "view": "가슴 이마면 단면과 폐포 확대 두 장면. 그림의 왼쪽이 환자의 오른쪽",
+  "technique": "두 장면 모두 SVG. 폐포는 막을 사이에 둔 이동이 핵심이라 입체보다 단면이 잘 보인다",
   "must": [
    "들숨에 가로막이 내려간다",
    "오른폐 3엽, 왼폐 2엽",
-   "공기는 압력 차로 움직인다"
+   "공기는 압력 차로 움직인다",
+   "날숨에도 가스 교환이 계속된다"
   ],
   "simplified": [
-   "기체 입자 수는 비율로만 표현한다"
+   "가로막과 갈비뼈의 움직임을 실제보다 크게 그렸다",
+   "들숨과 날숨의 시간 배분은 보기 쉽게 정한 값이다",
+   "기관지 가지와 기체 알갱이의 수는 실제보다 훨씬 적다",
+   "기체는 양쪽으로 오가지만 더 많이 가는 쪽만 그렸다",
+   "적혈구의 속도를 실제보다 느리게 그렸다"
   ]
  },
  "mistakes": [
-  "폐가 스스로 부푸는 것이 아니라 가슴안이 넓어져 압력이 낮아진다."
+  "폐가 스스로 부푸는 것이 아니라 가슴안이 넓어져 압력이 낮아진다.",
+  "숨을 다 내쉬어도 폐는 비지 않는다. 늘 공기가 남아 있다.",
+  "폐가 들이마신 공기로 가스 교환을 하는 것은 들숨 때만이 아니다. 날숨에도 계속된다."
  ],
  "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 22.1 Organs and Structures of the Respiratory System",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"
+  },
   {
    "title": "OpenStax Anatomy and Physiology 2e, 22.2 The Lungs",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs"
@@ -108,6 +164,10 @@
   {
    "title": "OpenStax Anatomy and Physiology 2e, 22.4 Gas Exchange",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+  },
+  {
+   "title": "StatPearls, Anatomy, Thorax, Bronchial",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537353/"
   }
  ],
  "review": {

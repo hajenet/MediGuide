@@ -6,7 +6,9 @@ import './style.css'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { topics } from './lib/topics'
-import { Heart, STEPS } from './pages/Heart'
+import { STEPS } from './lesson/types'
+import { Heart } from './pages/Heart'
+import { Lungs } from './pages/Lungs'
 import { Home, Sources, TopicPage } from './pages/Others'
 
 const read = () => location.hash.replace(/^#\/?/, '').split('/')
@@ -17,7 +19,7 @@ function App() {
     addEventListener('hashchange', on); return () => removeEventListener('hashchange', on)
   }, [])
   const step = STEPS.find(([id]) => id === (arg || 'see')), topic = topics.find(t => t.id === arg)
-  const body = !page ? <Home /> : page === 'heart' && step ? <Heart step={step[0]} /> : page === 'topic' && topic ? <TopicPage t={topic} /> : page === 'sources' ? <Sources />
+  const body = !page ? <Home /> : page === 'heart' && step ? <Heart step={step[0]} /> : page === 'lungs' && step ? <Lungs step={step[0]} /> : page === 'topic' && topic ? <TopicPage t={topic} /> : page === 'sources' ? <Sources />
     : <main className="page stack"><h1 className="h2">없는 화면입니다</h1><p>주소가 바뀌었거나 잘못 입력되었습니다.</p><a className="fill" href="#/">배울 주제 보기</a></main>
   return <><header className="bar"><a className="name" href="#/">MediGuide</a><nav aria-label="전체"><a href="#/sources">출처와 검수 상태</a></nav></header>{body}</>
 }

@@ -1,4 +1,5 @@
 // 피 한 방울이 지나는 길
+import { josa } from '../lib/josa'
 import { structure } from '../lib/topics'
 
 export type Stop = { id: string; kind: '방' | '판막' | '혈관'; oxygen: boolean }
@@ -7,7 +8,6 @@ export const ROUTE: Stop[] = [
   S('svc', '혈관', false), S('ra', '방', false), S('tricuspid', '판막', false), S('rv', '방', false), S('pulmonary-valve', '판막', false), S('pulmonary-trunk', '혈관', false),
   S('pulmonary-veins', '혈관', true), S('la', '방', true), S('mitral', '판막', true), S('lv', '방', true), S('aortic-valve', '판막', true), S('aorta', '혈관', true),
 ]
-const josa = (w: string, a: string, b: string) => w + ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? a : b)
 export function tryMove(at: number, id: string): { ok: boolean; at: number; message: string } {
   const now = structure(ROUTE[at].id).ko, next = ROUTE[at + 1], to = structure(id).ko, i = ROUTE.findIndex(s => s.id === id)
   if (!next) return { ok: false, at, message: '이미 대동맥에 도착했습니다.' }
