@@ -7,6 +7,7 @@ import { ROUTE, tryMove } from '../heart/route'
 import { useBeat } from '../heart/useBeat'
 import { TAGS } from '../heart/spots'
 import { Controls } from '../lesson/Controls'
+import { Zoom } from '../lesson/Zoom'
 import { LabelStep, useLabelQuiz } from '../lesson/LabelStep'
 import { CheckStep, ExplainStep, RouteStep, StepNav, TermStep } from '../lesson/Steps'
 import type { Said, StepId } from '../lesson/types'
@@ -37,7 +38,7 @@ export function Heart({ step }: { step: StepId }) {
   const pick = step === 'route' ? go : step === 'terms' ? setTerm : undefined
   return <main className="lesson">
     <section className="stage" aria-label="움직이는 심장">
-      <div className="art"><HeartScene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at].id : undefined} {...(asking ? quiz.scene : {})} /></div>
+      <Zoom><HeartScene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at].id : undefined} {...(asking ? quiz.scene : {})} /></Zoom>
       <Controls dial={heartDial} clock={clock} labels={labels} setLabels={asking ? undefined : setLabels} />
     </section>
     <div className="panel">

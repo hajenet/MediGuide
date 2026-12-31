@@ -1,6 +1,7 @@
 // 간호 실습: 정맥주사(팔, 발, 순서, 해보기, 확인), 주사 각도, 혈압 재기
 import { useState, type ReactNode } from 'react'
 import { Controls } from '../lesson/Controls'
+import { Zoom } from '../lesson/Zoom'
 import { CheckStep, StepNav } from '../lesson/Steps'
 import type { Phase } from '../lib/clock'
 import { useClock, type Clock } from '../lib/clock'
@@ -63,7 +64,7 @@ export function Iv({ step }: { step: IvStep }) {
   const limb = stage !== 'steps' && stage !== 'try', now = phaseAt(clock.time)
   return <main className="lesson">
     <section className="stage" aria-label="정맥주사 그림">
-      <div className="art">{limb ? <LimbScene view={stage} tie={tie} labels={labels} picked={picked} onPick={step === 'check' ? undefined : setPicked} /> : stage === 'try' ? <IvScene s={stateOf(h, slide)} labels={labels} /> : <IvScene s={ivAt(clock.time)} time={clock.time} labels={labels} />}</div>
+      <Zoom>{limb ? <LimbScene view={stage} tie={tie} labels={labels} picked={picked} onPick={step === 'check' ? undefined : setPicked} /> : stage === 'try' ? <IvScene s={stateOf(h, slide)} labels={labels} /> : <IvScene s={ivAt(clock.time)} time={clock.time} labels={labels} />}</Zoom>
       {stage === 'steps' ? <Controls dial={ivDial} clock={clock} labels={labels} setLabels={setLabels} />
         : <div className="controls compact"><div className="row"><p className="now">{limb ? LIMBS[stage].ko : `${h.angle}도${slide > 0 ? `, 카테터 ${Math.round(slide * 100)}%` : ''}`}</p>{limb && <button aria-pressed={tied} onClick={() => setTied(!tied)}>지혈대 묶기</button>}<button aria-pressed={labels} onClick={() => setLabels(!labels)}>이름표</button></div></div>}
     </section>
@@ -78,7 +79,7 @@ export function Iv({ step }: { step: IvStep }) {
 }
 
 function Single({ id, art, controls, title, children }: { id: string; art: ReactNode; controls: ReactNode; title: string; children: ReactNode }) {
-  return <main className="lesson"><section className="stage" aria-label="실습 그림"><div className="art">{art}</div>{controls}</section><div className="panel"><StepNav topic={id} step="see" steps={[]} /><div className="stack"><h1 className="h2">{title}</h1>{children}<Draft /></div></div></main>
+  return <main className="lesson"><section className="stage" aria-label="실습 그림"><Zoom>{art}</Zoom>{controls}</section><div className="panel"><StepNav topic={id} step="see" steps={[]} /><div className="stack"><h1 className="h2">{title}</h1>{children}<Draft /></div></div></main>
 }
 export function Shot() {
   const clock = useClock(SHOT_PERIOD, 1.2, 1), [labels, setLabels] = useState(true), [id, setId] = useState('id'), s = SHOTS.find(x => x.id === id)!

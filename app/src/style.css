@@ -49,7 +49,10 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 .where { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: var(--press); } .where b { font-size: var(--t3); font-weight: 800; }
 .lesson { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr); }
 .stage { background: var(--drape); color: var(--on-drape); position: sticky; top: calc(60px + env(safe-area-inset-top)); height: calc(100vh - 60px); min-height: 540px; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.stage .art { min-height: 0; padding: var(--s2); overflow: hidden; }
+.stage .art { position: relative; min-height: 0; overflow: hidden; touch-action: pan-y; } .stage .art.zoomed { touch-action: none; cursor: grab; } .stage .art.zoomed:active { cursor: grabbing; }
+.art .view { height: 100%; padding: var(--s2); transform-origin: 0 0; user-select: none; }
+.zoom { position: absolute; right: 6px; bottom: 6px; display: grid; gap: 6px; justify-items: end; } .zoom button { width: var(--press); padding: 0; display: grid; place-items: center; background: var(--drape-deep); border-color: #8FBDB4; } .zoom button:hover { background: var(--drape); } .zoom button:disabled { opacity: 1; color: #6F9F96; border-color: #3E756C; }
+.zoom .whole { width: auto; padding-inline: 8px; } .zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 .controls { position: relative; background: var(--drape-deep); padding: var(--s2) var(--s4) var(--s3); }
 .controls .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
 .controls button { border-color: #8FBDB4; } .controls button:hover { background: var(--drape); }
@@ -84,12 +87,13 @@ button:disabled { opacity: .5; cursor: default; }
 .page section { margin-top: var(--s5); }
 
 @media (max-width: 800px) {
-  body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); } .bar { position: static; }
+  body { padding-bottom: calc(47px + env(safe-area-inset-bottom)); } .bar { position: static; }
   .menu { position: fixed; inset: auto 0 0; z-index: 6; margin: 0; gap: 0; background: var(--ground); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  .bar .menu a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; font-size: var(--t1); line-height: 1.3; } .bar .menu a[aria-current] { color: var(--drape); box-shadow: inset 0 4px var(--drape); } .menu svg { display: block; width: 24px; height: 24px; }
+  .bar .menu a { flex: 1; min-height: 46px; flex-direction: column; justify-content: center; gap: 0; font-size: .75rem; line-height: 1.25; } .bar .menu a[aria-current] { color: var(--drape); box-shadow: inset 0 3px var(--drape); } .menu svg { display: block; width: 21px; height: 21px; }
   .tiles { grid-template-columns: 1fr 1fr; gap: var(--s3) 12px; margin-top: var(--s3); } .tiles .art { aspect-ratio: 8/7; } .tiles .about { display: none; } .page.hub { padding-top: var(--s4); } .next { margin-top: var(--s4); }
   .page { padding-block: var(--s5); } .topics a { grid-template-columns: 1fr auto; gap: 0 var(--s3); } .topics .about { grid-row: 2; grid-column: 1 / -1; }
-  .lesson { display: block; } .stage { height: auto; min-height: 0; z-index: 2; top: env(safe-area-inset-top); } .stage .art { height: 36vh; padding: 0; } .controls { padding: var(--s1) 12px var(--s2); }
+  .lesson { display: block; } .stage { height: auto; min-height: 0; z-index: 2; top: env(safe-area-inset-top); } .stage .art { height: 36vh; } .art .view { padding: 0; }
+  .panel { --t1: .75rem; --t2: .875rem; --t3: 1.125rem; --t4: 1.375rem; font-size: var(--t2); } .panel h2:not(.h3), .panel .h2 { font-size: var(--t4); } .controls { padding: var(--s1) 12px var(--s2); }
   .ecg { height: 48px; } .controls .now { font-size: var(--t2); flex-basis: 100%; } .controls .now:has(+ .swap) { flex: 1 0 calc(100% - 130px); } .controls button { padding-inline: 9px; } .controls .row { gap: 6px; } .play { min-width: 60px; } .controls.compact .now, .controls.compact .now:has(+ .swap) { flex: 1 0 auto; }
   .steps { gap: 0; justify-content: space-between; margin-bottom: var(--s4); } .defs > div { grid-template-columns: 1fr; gap: 0; } h2, .h2 { font-size: 1.5rem; }
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BodyScene } from '../body/BodyScene'
 import { ORDER, atlas, find, layerOf, type Layer } from '../body/data'
 import { Controls } from '../lesson/Controls'
+import { Zoom } from '../lesson/Zoom'
 import { LabelStep, useLabelQuiz } from '../lesson/LabelStep'
 import { StepNav, TermCard } from '../lesson/Steps'
 import { useClock } from '../lib/clock'
@@ -20,7 +21,7 @@ export function Body({ step }: { step: BodyStep }) {
   const scene = asking ? quiz.scene : { labels, onPick: pick, selected: organ }
   return <main className="lesson">
     <section className="stage" aria-label="인체해부도">
-      <div className="art"><BodyScene time={clock.time} layer={layer} {...scene} /></div>
+      <Zoom><BodyScene time={clock.time} layer={layer} {...scene} /></Zoom>
       <Controls dial={breathDial} clock={clock} labels={labels} setLabels={asking ? undefined : setLabels}><button className="swap" aria-pressed={layer === 'back'} onClick={() => setLayer(layer === 'front' ? 'back' : 'front')}>뒤쪽 장기</button></Controls>
     </section>
     <div className="panel">

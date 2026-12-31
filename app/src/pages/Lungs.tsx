@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Controls } from '../lesson/Controls'
+import { Zoom } from '../lesson/Zoom'
 import { LabelStep, useLabelQuiz } from '../lesson/LabelStep'
 import { CheckStep, ExplainStep, RouteStep, StepNav, TermStep } from '../lesson/Steps'
 import type { Said, StepId } from '../lesson/types'
@@ -55,7 +56,7 @@ export function Lungs({ step }: { step: StepId }) {
   const Scene = view === 'chest' ? ChestScene : AlveolusScene, pick = step === 'route' ? go : step === 'terms' ? name : undefined
   return <main className="lesson">
     <section className="stage" aria-label={view === 'chest' ? '움직이는 폐' : '폐포의 가스 교환'}>
-      <div className="art"><Scene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at] : undefined} {...(asking ? quiz.scene : {})} /></div>
+      <Zoom><Scene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at] : undefined} {...(asking ? quiz.scene : {})} /></Zoom>
       <Controls dial={breathDial} clock={clock} labels={labels} setLabels={asking ? undefined : setLabels}><button className="swap" aria-pressed={view === 'alveolus'} onClick={() => setView(view === 'chest' ? 'alveolus' : 'chest')}>폐포 확대</button></Controls>
     </section>
     <div className="panel">
