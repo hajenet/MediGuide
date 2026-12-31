@@ -7,7 +7,7 @@ import { chest } from '../src/lungs/geometry'
 
 const xs = (ps: Pt[]) => ps.map(p => p.x), ys = (ps: Pt[]) => ps.map(p => p.y)
 const near = (p: Pt, ps: Pt[]) => Math.min(...ps.map(q => Math.hypot(p.x - q.x, p.y - q.y)))
-describe('인체 해부도', () => {
+describe('인체해부도', () => {
   it('B-01 자료가 모두 있고, 층마다 장기의 자리가 하나씩 있다', () => {
     for (const s of atlas.structures) for (const k of ['id', 'ko', 'en', 'parts', 'desc', 'layer'] as const) expect(s[k], `${s.id}/${k}`).toBeTruthy()
     for (const s of atlas.sources) expect(s.url).toMatch(/^https:\/\//)

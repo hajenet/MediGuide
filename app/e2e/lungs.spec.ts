@@ -48,7 +48,7 @@ test('L-36 틀리면 이유와 맞는 그림을 보여 준다', async ({ page })
   await q.getByRole('button', { name: '그림에서 보기' }).click(); await expect(page.getByRole('img', { name: '폐포와 모세혈관 단면. 날숨 순간' })).toBeVisible(); expect(await time(page)).toBeCloseTo(2.6)
 })
 test('L-37 첫 화면에서 폐를 이어 배운다', async ({ page }) => {
-  await page.goto(''); await page.locator('.topics').getByRole('link', { name: /^폐/ }).click(); await expect(page).toHaveURL(/#\/lungs\/see/)
+  await page.goto(''); await page.locator('.tiles').getByRole('link', { name: /^폐/ }).click(); await expect(page).toHaveURL(/#\/lungs\/see/)
   await page.getByRole('link', { name: '설명하기' }).click(); await page.getByLabel('내 설명').fill('가로막이 내려간다'); await page.getByRole('link', { name: 'MediGuide' }).click()
   await page.getByRole('link', { name: '폐 이어서 배우기: 설명하기' }).click(); await expect(page.getByLabel('내 설명')).toHaveValue('가로막이 내려간다')
 })

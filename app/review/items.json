@@ -2,17 +2,23 @@
   {
     "id": "home",
     "title": "첫 화면",
-    "question": "첫인상과 색, 글이 새 방향에 맞나요?",
-    "recommend": "수술포 녹색 위에 움직이는 심장을 크게 둡니다.",
+    "question": "들어갈 곳이 바로 보이나요?",
+    "recommend": "첫 화면에 해부도, 이름표 문제, 심장, 폐를 그림으로 두고 메뉴는 항상 보이게 합니다.",
     "route": "#/"
   },
   {
     "id": "topics",
-    "title": "주제 목록",
-    "question": "10개 주제와 상태 표시가 알맞나요?",
-    "recommend": "심장과 폐만 배울 수 있음으로 두고 나머지는 솔직하게 제작 중으로 표시합니다.",
-    "route": "#/",
-    "highlight": "[aria-labelledby=list] .topics"
+    "title": "장기 배우기",
+    "question": "배울 수 있는 장기와 제작 중인 장기의 구분이 분명한가요?",
+    "recommend": "배울 수 있는 것은 그림으로, 제작 중인 것은 목록으로 나눕니다.",
+    "route": "#/learn"
+  },
+  {
+    "id": "quiz-hub",
+    "title": "이름표 문제 고르기",
+    "question": "문제를 고르는 화면이 알맞나요?",
+    "recommend": "몸 전체, 심장, 폐 가운데 고릅니다.",
+    "route": "#/quiz"
   },
   {
     "id": "body-front",

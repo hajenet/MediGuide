@@ -1,11 +1,13 @@
 // 주제가 달라도 같은 학습 단계 화면. 내용만 바꿔 끼운다
 import { useState, type ReactNode } from 'react'
+import { atlas } from '../body/data'
 import { load, save } from '../lib/store'
-import { structureOf, type Structure, type Topic } from '../lib/topics'
+import { structureOf, topics, type Structure, type Topic } from '../lib/topics'
 import { STEPS, type Question, type Said } from './types'
 
 export function StepNav({ topic, step, steps = STEPS }: { topic: string; step: string; steps?: readonly (readonly [string, string])[] }) {
-  return <nav className="steps" aria-label="학습 단계">{steps.map(([id, name]) => <a key={id} href={`#/${topic}/${id}`} aria-current={id === step ? 'step' : undefined}>{name}</a>)}</nav>
+  const name = topics.find(t => t.id === topic)?.ko ?? atlas.ko, other = step === 'label' ? ['#/quiz', '다른 이름표 문제'] : ['#/learn', '다른 장기 배우기']
+  return <><p className="where"><b>{name}</b><a href={other[0]}>{other[1]}</a></p><nav className="steps" aria-label="학습 단계">{steps.map(([id, name]) => <a key={id} href={`#/${topic}/${id}`} aria-current={id === step ? 'step' : undefined}>{name}</a>)}</nav></>
 }
 
 export function RouteStep({ topic, title, intro, note, trail, done, said, go, restart, started }: { topic: Topic; title: string; intro: string; note?: string; trail: ReactNode; done: boolean; said: Said; go: (id: string) => void; restart: () => void; started: boolean }) {

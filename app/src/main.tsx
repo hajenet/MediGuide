@@ -10,7 +10,9 @@ import { STEPS } from './lesson/types'
 import { Body, BODY_STEPS } from './pages/Body'
 import { Heart } from './pages/Heart'
 import { Lungs } from './pages/Lungs'
-import { Home, Sources, TopicPage } from './pages/Others'
+import { Home, Learn, Quizzes } from './pages/Hub'
+import { Menu } from './pages/Menu'
+import { Sources, TopicPage } from './pages/Others'
 
 const read = () => location.hash.replace(/^#\/?/, '').split('/')
 function App() {
@@ -20,8 +22,8 @@ function App() {
     addEventListener('hashchange', on); return () => removeEventListener('hashchange', on)
   }, [])
   const step = STEPS.find(([id]) => id === (arg || 'see')), bodyStep = BODY_STEPS.find(([id]) => id === (arg || 'see')), topic = topics.find(t => t.id === arg)
-  const body = !page ? <Home /> : page === 'heart' && step ? <Heart step={step[0]} /> : page === 'lungs' && step ? <Lungs step={step[0]} /> : page === 'body' && bodyStep ? <Body step={bodyStep[0]} /> : page === 'topic' && topic ? <TopicPage t={topic} /> : page === 'sources' ? <Sources />
-    : <main className="page stack"><h1 className="h2">없는 화면입니다</h1><p>주소가 바뀌었거나 잘못 입력되었습니다.</p><a className="fill" href="#/">배울 주제 보기</a></main>
-  return <><header className="bar"><a className="name" href="#/">MediGuide</a><nav aria-label="전체"><a href="#/sources">출처와 검수 상태</a></nav></header>{body}</>
+  const body = !page ? <Home /> : page === 'heart' && step ? <Heart step={step[0]} /> : page === 'lungs' && step ? <Lungs step={step[0]} /> : page === 'body' && bodyStep ? <Body step={bodyStep[0]} /> : page === 'topic' && topic ? <TopicPage t={topic} /> : page === 'learn' ? <Learn /> : page === 'quiz' ? <Quizzes /> : page === 'sources' ? <Sources />
+    : <main className="page stack"><h1 className="h2">없는 화면입니다</h1><p>주소가 바뀌었거나 잘못 입력되었습니다.</p><a className="fill" href="#/">홈으로 가기</a></main>
+  return <><header className="bar"><a className="name" href="#/">MediGuide</a><Menu page={page} arg={arg} /><a href="#/sources">출처와 검수 상태</a></header>{body}</>
 }
 createRoot(document.getElementById('root')!).render(<App />)

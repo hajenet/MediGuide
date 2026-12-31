@@ -19,7 +19,7 @@ export function Body({ step }: { step: BodyStep }) {
   const pick = (id: string) => { setOrgan(id); setLayer(l => layerOf(id, l)) }, s = find(organ), topic = topics.find(t => t.id === s.topic)
   const scene = asking ? quiz.scene : { labels, onPick: pick, selected: organ }
   return <main className="lesson">
-    <section className="stage" aria-label="인체 해부도">
+    <section className="stage" aria-label="인체해부도">
       <div className="art"><BodyScene time={clock.time} layer={layer} {...scene} /></div>
       <Controls dial={breathDial} clock={clock} labels={labels} setLabels={asking ? undefined : setLabels}><button className="swap" aria-pressed={layer === 'back'} onClick={() => setLayer(layer === 'front' ? 'back' : 'front')}>뒤쪽 장기</button></Controls>
     </section>
