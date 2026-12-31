@@ -1,3 +1,4 @@
+import { atlas } from '../body/data'
 import { HeartScene } from '../heart/HeartScene'
 import { useBeat } from '../heart/useBeat'
 import { STEPS } from '../lesson/types'
@@ -17,6 +18,9 @@ export function Home() {
       <div className="words"><h1>움직이는 몸을 보고 내 말로 설명하기</h1><p>심장이 뛰고 피가 흐르는 순간을 멈추고 되감으며 배웁니다.</p>
         <a className="fill" href={last ? `#/${last.topic.id}/${last.step[0]}` : '#/heart/see'}>{last ? `${last.topic.ko} 이어서 배우기: ${last.step[1]}` : '심장부터 배우기'}</a><button className="quiet" onClick={() => clock.setPlaying(!clock.playing)}>{clock.playing ? '그림 멈추기' : '그림 움직이기'}</button></div>
       <div className="art"><HeartScene time={clock.time} /></div>
+    </section>
+    <section className="page atlas" aria-labelledby="atlas"><h2 id="atlas">몸 전체 보기</h2>
+      <ul className="topics"><li><a href="#/body/see"><b>{atlas.ko}</b><span className="about">{atlas.line}</span><span className="ready">배울 수 있음</span></a></li><li><a href="#/body/label"><b>이름표 문제</b><span className="about">번호만 있는 그림에 장기 이름을 붙입니다.</span><span className="ready">풀 수 있음</span></a></li></ul>
     </section>
     <section className="page" aria-labelledby="list"><h2 id="list">배울 주제</h2>
       <ul className="topics">{topics.map(t => <li key={t.id}><a href={t.stage === 'ready' ? `#/${t.id}/see` : `#/topic/${t.id}`}><b>{t.ko}</b><span className="about">{t.line}</span><span className={t.stage === 'ready' ? 'ready' : 'soft'}>{t.stage === 'ready' ? '배울 수 있음' : '그림 제작 중'}</span></a></li>)}</ul>
@@ -39,7 +43,7 @@ export function TopicPage({ t }: { t: Topic }) {
 export function Sources() {
   return <main className="page"><h1 className="h2">출처와 검수 상태</h1>
     <p>모든 의학 내용은 공개 교재로 확인한 초안이며, 아직 전문가 검수를 받지 않았습니다. 진단이나 처치의 근거로 쓰지 마세요.</p>
-    {topics.map(t => <section key={t.id}><h2>{t.ko}</h2><ul className="plain">
+    {[atlas, ...topics].map(t => <section key={t.id}><h2>{t.ko}</h2><ul className="plain">
       {t.sources.map(s => <li key={s.url}><a href={s.url}>{s.title}</a></li>)}<li>단순화한 점: {t.visual.simplified.join('. ')}.</li><li>남은 검수: {t.review.needs}</li></ul></section>)}
   </main>
 }

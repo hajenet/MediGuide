@@ -4,15 +4,17 @@ import type { Pt } from '../lib/shape'
 export type Spot = { at: Pt; d?: string; w?: number; r?: number; label: [number, number, 'start' | 'end'] }
 export type Spots = Record<string, Spot>
 type Name = (id: string) => string
+/** 이름표 문제에서 장면이 받는 값. tag: 이름표에 적을 글, current: 지금 풀 이름표 */
+export type SceneQuiz = { tag?: Name; current?: string }
 
-export function Labels({ spots, name, only, selected }: { spots: Spots; name: Name; only?: string; selected?: string }) {
+export function Labels({ spots, name, only, selected, onPick }: { spots: Spots; name: Name; only?: string; selected?: string; onPick?: (id: string) => void }) {
   // 좁은 화면에서는 그림이 줄어드는 만큼 이름표를 키운다
   const k = innerWidth <= 800 ? 1.4 : 1
-  return <g className="labels">{Object.entries(spots).filter(([id]) => !only || id === only).map(([id, p]) => {
+  return <g className={onPick ? 'labels press' : 'labels'}>{Object.entries(spots).filter(([id]) => !only || id === only).map(([id, p]) => {
     const [x, y, anchor] = p.label, text = name(id), w = (text.length * 26 + 20) * k, edge = anchor === 'start' ? x + w : x - w
-    return <g key={id} className={id === selected ? 'on' : undefined}>
+    return <g key={id} className={id === selected ? 'on' : undefined} data-tag={id} onClick={onPick && (() => onPick(id))}>
       <path d={`M${edge} ${y}L${p.at.x.toFixed(1)} ${p.at.y.toFixed(1)}`} /><circle cx={p.at.x} cy={p.at.y} r="5" />
-      <rect x={anchor === 'start' ? x : x - w} y={y - 21 * k} width={w} height={42 * k} rx="4" /><text x={anchor === 'start' ? x + 10 * k : x - 10 * k} y={y + 9 * k} style={{ fontSize: 26 * k }} textAnchor={anchor}>{text}</text>
+      <rect x={anchor === 'start' ? x : x - w} y={y - 21 * k} width={w} height={42 * k} rx="4" /><text x={anchor === 'start' ? x + w / 2 : x - w / 2} y={y + 9 * k} style={{ fontSize: 26 * k }} textAnchor="middle">{text}</text>
     </g>
   })}</g>
 }

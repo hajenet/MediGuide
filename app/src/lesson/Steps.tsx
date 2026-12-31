@@ -1,11 +1,11 @@
 // 주제가 달라도 같은 학습 단계 화면. 내용만 바꿔 끼운다
 import { useState, type ReactNode } from 'react'
 import { load, save } from '../lib/store'
-import { structureOf, type Topic } from '../lib/topics'
-import { STEPS, type Question, type Said, type StepId } from './types'
+import { structureOf, type Structure, type Topic } from '../lib/topics'
+import { STEPS, type Question, type Said } from './types'
 
-export function StepNav({ topic, step }: { topic: string; step: StepId }) {
-  return <nav className="steps" aria-label="학습 단계">{STEPS.map(([id, name]) => <a key={id} href={`#/${topic}/${id}`} aria-current={id === step ? 'step' : undefined}>{name}</a>)}</nav>
+export function StepNav({ topic, step, steps = STEPS }: { topic: string; step: string; steps?: readonly (readonly [string, string])[] }) {
+  return <nav className="steps" aria-label="학습 단계">{steps.map(([id, name]) => <a key={id} href={`#/${topic}/${id}`} aria-current={id === step ? 'step' : undefined}>{name}</a>)}</nav>
 }
 
 export function RouteStep({ topic, title, intro, note, trail, done, said, go, restart, started }: { topic: Topic; title: string; intro: string; note?: string; trail: ReactNode; done: boolean; said: Said; go: (id: string) => void; restart: () => void; started: boolean }) {
@@ -22,16 +22,19 @@ export function RouteStep({ topic, title, intro, note, trail, done, said, go, re
 }
 
 const speak = (text: string) => { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u) }
+export function TermCard({ s, children }: { s: Structure; children?: ReactNode }) {
+  return <article className="term stack" aria-live="polite">
+    <div><h2 className="h3">{s.ko}</h2><p className="en" lang="en">{s.en}</p></div>
+    <p>{s.parts}</p><p>{s.desc}</p>
+    {'speechSynthesis' in window && <button onClick={() => speak(s.en)}>영어 발음 듣기</button>}{children && <p>{children}</p>}
+  </article>
+}
 export function TermStep({ topic, id, pick }: { topic: Topic; id: string; pick: (id: string) => void }) {
   const s = structureOf(topic, id)
   return <div className="stack">
     <h1 className="h2">이름과 뜻을 함께 익히세요</h1>
     <p>그림이나 목록에서 구조를 누르세요.</p>
-    <article className="term stack" aria-live="polite">
-      <div><h2 className="h3">{s.ko}</h2><p className="en" lang="en">{s.en}</p></div>
-      <p>{s.parts}</p><p>{s.desc}</p>
-      {'speechSynthesis' in window && <button onClick={() => speak(s.en)}>영어 발음 듣기</button>}
-    </article>
+    <TermCard s={s} />
     <div className="picks" role="group" aria-label="구조 목록">{topic.structures.map(x => <button key={x.id} aria-pressed={x.id === id} onClick={() => pick(x.id)}>{x.ko}</button>)}</div>
   </div>
 }

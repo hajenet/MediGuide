@@ -10,6 +10,9 @@ const ZOOM = ['alveolus', 'respiratory-membrane', 'capillary', 'red-cell']
 export const viewOf = (id: string): View => ZOOM.includes(id) ? 'alveolus' : 'chest'
 export const routeView = (at: number): View => at >= 2 ? 'alveolus' : 'chest'
 
+/** 이름표 번호 순서: 가슴 그림의 왼쪽 줄, 오른쪽 줄, 그다음 폐포 그림 */
+export const TAGS = ['trachea', 'bronchus', 'right-lung', 'bronchiole', 'carina', 'pleura', 'left-lung', 'intercostals', 'diaphragm', 'alveolus', 'respiratory-membrane', 'red-cell', 'capillary'] as const
+
 const ARRIVE: Record<string, string> = {
   bronchus: '기관갈림에서 갈라져 주기관지로 들어왔습니다. 가지는 점점 가늘어집니다.',
   bronchiole: '세기관지까지 왔습니다. 그림이 이 끝을 크게 보여 줍니다.',

@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { Hits, Labels, Mark, type Spots } from '../lesson/Spots'
+import { Hits, Labels, Mark, type SceneQuiz, type Spots } from '../lesson/Spots'
 import { along, closed, middle, open, shrink, type Pt } from '../lib/shape'
 import { lungs, structureOf } from '../lib/topics'
 import { airAt } from './air'
@@ -31,7 +31,7 @@ function branches(e: number) {
   return { out, ends }
 }
 
-function Lung({ side, c, e }: { side: Side; c: Chest; e: number }) {
+export function Lung({ side, c, e }: { side: Side; c: Chest; e: number }) {
   const ps = c.lung[side], d = closed(ps), m = middle(ps), id = `lung-${side}`
   return <g>
     {/* 가슴막: 바깥 막, 가는 틈, 폐를 덮은 막 */}
@@ -82,11 +82,11 @@ function HeartHint({ e }: { e: number }) {
   </g>
 }
 
-function Diaphragm({ c, e }: { c: Chest; e: number }) {
+export function Diaphragm({ c, e, belly = true }: { c: Chest; e: number; belly?: boolean }) {
   const top = c.diaphragm, thick = 17 + 7 * e, low = top.map(p => ({ x: p.x + Math.sign(p.x - MID) * -4, y: p.y + thick })), d = open(top) + 'L' + open([...low].reverse()).slice(1) + 'Z'
   const fibre = (k: number) => open(top.map((p, i) => ({ x: p.x + (low[i].x - p.x) * k, y: p.y + (low[i].y - p.y) * k })))
   return <g>
-    <path d={open(top) + 'L718 1100L82 1100Z'} fill="url(#belly)" />
+    {belly && <path d={open(top) + 'L718 1100L82 1100Z'} fill="url(#belly)" />}
     <path d={d} fill="#A9322F" stroke="#4E1114" strokeWidth="3" strokeLinejoin="round" />
     <g fill="none">{[0.25, 0.5, 0.75].map((k, i) => <path key={k} d={fibre(k)} stroke={i % 2 ? '#F0917F' : '#741A1D'} strokeWidth="2.4" strokeDasharray={`${30 + i * 9} 7`} opacity=".7" />)}</g>
     {/* 가운데 힘줄 */}
@@ -104,6 +104,7 @@ const Defs = memo(function Defs() {
     <circle id="puff" r="5.6" fill="#F2FBFF" stroke="#2C6C8C" strokeWidth="1.8" />
   </defs>
 })
+export { Defs as ChestDefs }
 const Body = memo(function Body() {
   return <path d="M326-80C330 10 318 48 250 78C150 116 40 112-20 190C-60 250-70 420-70 1000H870C870 420 860 250 820 190C760 112 650 116 550 78C482 48 470 10 474-80Z" fill="#196A5F" stroke="#2F8478" strokeWidth="3" />
 })
@@ -129,10 +130,10 @@ function Arrow({ x, y, down, name }: { x: number; y: number; down: boolean; name
   return <g transform={`translate(${n(x)} ${n(y)}) scale(1 ${down ? 1 : -1})`} data-arrow={`${name}-${down ? 'down' : 'up'}`}><path d="M-8-34H8V4H22L0 32L-22 4H-8Z" fill="#F1FAF7" stroke="#0A443E" strokeWidth="3" strokeLinejoin="round" /></g>
 }
 
-export type SceneProps = { time: number; selected?: string; labels?: boolean; onPick?: (id: string) => void; token?: string }
-export function ChestScene({ time, selected, labels, onPick, token }: SceneProps) {
+export type SceneProps = { time: number; selected?: string; labels?: boolean; onPick?: (id: string) => void; token?: string } & SceneQuiz
+export function ChestScene({ time, selected, labels, onPick, token, tag, current }: SceneProps) {
   const b = breath(time), e = b.fill, c = chest(e), { out, ends } = branches(e), all = chestSpots(c, e, out[1] + out[2]), dome = along(c.diaphragm, 0.36)
-  const main = (s: Side) => open(MAIN[s].line.map(p => warp(p, e)))
+  const main = (s: Side) => open(MAIN[s].line.map(p => warp(p, e))), on = current ?? selected
   return <svg className="heart" viewBox="0 0 800 860" role="img" aria-label={`가슴 단면. ${phaseAt(wrap(time)).ko} 순간`}>
     <Defs /><Body /><ellipse cx="400" cy="430" rx="420" ry="440" fill="url(#spot-lung)" opacity=".7" />
     <Diaphragm c={c} e={e} />
@@ -151,9 +152,9 @@ export function ChestScene({ time, selected, labels, onPick, token }: SceneProps
     <Trachea />
     <g>{airAt(time).map((p, i) => p.show < 0.03 ? null : <use key={i} href="#puff" x={n(p.x)} y={n(p.y)} opacity={n(p.show)} />)}</g>
     {b.flow !== 0 && <><Arrow name="air" x={478} y={70} down={b.flow > 0} /><Arrow name="diaphragm" x={dome.x} y={dome.y + 74} down={b.flow > 0} /></>}
-    {selected && all[selected] && <Mark spot={all[selected]} />}{token && all[token] && <Mark spot={all[token]} drop />}
-    {(labels || (selected && all[selected])) && <Labels spots={all} name={id => structureOf(lungs, id).ko} only={labels ? undefined : selected} selected={selected} />}
+    {on && all[on] && <Mark spot={all[on]} />}{token && all[token] && <Mark spot={all[token]} drop />}
     {onPick && <Hits spots={all} order={ORDER} onPick={onPick} />}
+    {(labels || (on && all[on])) && <Labels spots={all} name={tag ?? (id => structureOf(lungs, id).ko)} only={labels ? undefined : on} selected={on} onPick={onPick} />}
   </svg>
 }
 

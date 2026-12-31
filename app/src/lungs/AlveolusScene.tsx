@@ -68,7 +68,8 @@ export function alveolusSpots(c: Capillary, e: number, cell: Pt): Spots {
 }
 const ORDER = ['bronchiole', 'alveolus', 'capillary', 'respiratory-membrane', 'red-cell']
 
-export function AlveolusScene({ time, selected, labels, onPick, token }: SceneProps) {
+export function AlveolusScene({ time, selected, labels, onPick, token, tag, current }: SceneProps) {
+  const on = current ?? selected
   const b = breath(time), e = b.fill, c = capillary(e), reds = redCells(time, c), gas = gases(time, c)
   // 이름표는 오른쪽 위로 나가는 적혈구 가운데 하나를 가리킨다
   const cell = [...reds].sort((p, q) => Math.abs(p.f - 0.93) - Math.abs(q.f - 0.93))[0], all = alveolusSpots(c, e, cell)
@@ -80,8 +81,8 @@ export function AlveolusScene({ time, selected, labels, onPick, token }: ScenePr
     {floating(time).map((p, i) => <use key={i} href="#o2" opacity=".6" transform={`translate(${n(p.x)} ${n(p.y)}) rotate(${n(p.spin)}) scale(.8)`} />)}
     {gas.map((g, i) => g.show < 0.03 ? null : <use key={i} href={`#${g.kind}`} opacity={g.show.toFixed(2)} transform={`translate(${n(g.x)} ${n(g.y)}) rotate(${n(g.spin)})`} />)}
     {b.flow !== 0 && <g transform={`translate(400 118) scale(1 ${b.flow > 0 ? 1 : -1})`}><path d="M-9-40H9V6H25L0 38L-25 6H-9Z" fill="#F1FAF7" stroke="#0A443E" strokeWidth="3" strokeLinejoin="round" /></g>}
-    {selected && all[selected] && <Mark spot={all[selected]} />}{token && all[token] && <Mark spot={all[token]} drop />}
-    {(labels || (selected && all[selected])) && <Labels spots={all} name={id => structureOf(lungs, id).ko} only={labels ? undefined : selected} selected={selected} />}
+    {on && all[on] && <Mark spot={all[on]} />}{token && all[token] && <Mark spot={all[token]} drop />}
     {onPick && <Hits spots={all} order={ORDER} onPick={onPick} />}
+    {(labels || (on && all[on])) && <Labels spots={all} name={tag ?? (id => structureOf(lungs, id).ko)} only={labels ? undefined : on} selected={on} onPick={onPick} />}
   </svg>
 }

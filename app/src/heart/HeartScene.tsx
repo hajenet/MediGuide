@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { bloodAt, type Drop } from './blood'
 import { beat, phaseAt } from './cycle'
 import { closed, line, middle, open, shapes, shrink, strands, type Pt, type Shapes, VESSELS } from './geometry'
-import { Hits, Labels, Mark } from '../lesson/Spots'
+import { Hits, Labels, Mark, type SceneQuiz } from '../lesson/Spots'
 import { structure } from '../lib/topics'
 import { ORDER, spots } from './spots'
 import { ArterialValve, AtrioventricularValve, Papillary, papillaries } from './Valves'
@@ -85,8 +85,9 @@ const Defs = memo(function Defs() {
   </defs>
 })
 
-type Props = { time: number; selected?: string; labels?: boolean; onPick?: (id: string) => void; token?: string }
-export function HeartScene({ time, selected, labels, onPick, token }: Props) {
+type Props = { time: number; selected?: string; labels?: boolean; onPick?: (id: string) => void; token?: string } & SceneQuiz
+export function HeartScene({ time, selected, labels, onPick, token, tag, current }: Props) {
+  const on = current ?? selected
   const b = beat(time), s = shapes(b), drops = bloodAt(time), pap = papillaries(b), all = spots(s)
   const at = (k: Vessel, start?: Pt) => { const l = line(k); return open(start ? [start, ...l.slice(1)] : l) }
   /** 화면 밖으로 이어지는 혈관은 끝을 더 늘여 넓은 화면에서도 잘려 보이지 않게 한다 */
@@ -114,8 +115,8 @@ export function HeartScene({ time, selected, labels, onPick, token }: Props) {
     <AtrioventricularValve ring={s.tricuspid} open={b.av} strings={[pap[0].tip, pap[1].tip]} taut={b.tension} />
     <AtrioventricularValve ring={s.mitral} open={b.av} strings={[pap[2].tip, pap[3].tip]} taut={b.tension} />
     <ArterialValve ring={s.pulmonary} open={b.sl} /><ArterialValve ring={s.aortic} open={b.sl} />
-    {selected && <Mark spot={all[selected]} />}{token && <Mark spot={all[token]} drop />}
-    {(labels || selected) && <Labels spots={all} name={id => structure(id).ko} only={labels ? undefined : selected} selected={selected} />}
+    {on && <Mark spot={all[on]} />}{token && <Mark spot={all[token]} drop />}
     {onPick && <Hits spots={all} order={ORDER} onPick={onPick} />}
+    {(labels || on) && <Labels spots={all} name={tag ?? (id => structure(id).ko)} only={labels ? undefined : on} selected={on} onPick={onPick} />}
   </svg>
 }

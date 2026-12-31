@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 웹의 favicon과 같은 심전도 선. 가운데 66dp 안전 영역 안에 그린다. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:pathData="M25,58 h14 l6,-20 l10,34 l6,-14 h22"
+        android:strokeColor="#FFD75E" android:strokeWidth="5.2"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

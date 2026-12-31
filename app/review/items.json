@@ -12,7 +12,63 @@
     "question": "10개 주제와 상태 표시가 알맞나요?",
     "recommend": "심장과 폐만 배울 수 있음으로 두고 나머지는 솔직하게 제작 중으로 표시합니다.",
     "route": "#/",
-    "highlight": ".topics"
+    "highlight": "[aria-labelledby=list] .topics"
+  },
+  {
+    "id": "body-front",
+    "title": "인체 해부도: 앞쪽 장기",
+    "question": "장기의 자리와 그림 품질이 해부도로 쓰기에 충분한가요?",
+    "recommend": "몸은 무대와 같은 녹색, 장기만 또렷한 색으로 둡니다.",
+    "route": "#/body/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "1.6"
+      ]
+    ]
+  },
+  {
+    "id": "body-back",
+    "title": "인체 해부도: 뒤쪽 장기",
+    "question": "앞쪽 장기를 걷어 내고 콩팥, 췌장, 큰 혈관을 보는 방식이 괜찮나요?",
+    "recommend": "앞쪽 장기는 점선으로 자리만 남깁니다.",
+    "route": "#/body/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "1.6"
+      ],
+      [
+        "click",
+        "button:text-is(\"췌장\")"
+      ]
+    ]
+  },
+  {
+    "id": "body-quiz",
+    "title": "이름표 문제: 이름 붙이기",
+    "question": "번호가 있는 빈 이름표에 이름을 붙이는 방식이 알맞나요?",
+    "recommend": "틀리면 정답을 가린 힌트를 주고, 점수는 매기지 않습니다.",
+    "route": "#/body/label",
+    "actions": [
+      [
+        "click",
+        ".picks button:text-is(\"뇌\")"
+      ],
+      [
+        "click",
+        ".picks button:text-is(\"식도\")"
+      ]
+    ]
+  },
+  {
+    "id": "heart-quiz",
+    "title": "이름표 문제: 심장",
+    "question": "심장과 폐에도 같은 문제를 용어 다음에 두었습니다. 순서가 알맞나요?",
+    "recommend": "용어를 익힌 바로 다음에 풉니다.",
+    "route": "#/heart/label"
   },
   {
     "id": "see-eject",
@@ -56,7 +112,7 @@
       ],
       [
         "click",
-        "text=이름표"
+        "button:text-is(\"이름표\")"
       ]
     ]
   },
@@ -216,7 +272,7 @@
       ],
       [
         "click",
-        "text=이름표"
+        "button:text-is(\"이름표\")"
       ]
     ]
   },
@@ -411,6 +467,29 @@
         "0.8"
       ]
     ],
+    "mobile": true
+  },
+  {
+    "id": "m-body",
+    "title": "폰: 인체 해부도",
+    "question": "폰에서 장기와 이름표가 읽히나요?",
+    "recommend": "그림을 위에 붙이고 설명을 아래로 흘립니다.",
+    "route": "#/body/see",
+    "mobile": true,
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "1.6"
+      ]
+    ]
+  },
+  {
+    "id": "m-body-quiz",
+    "title": "폰: 이름표 문제",
+    "question": "폰에서 그림을 보며 이름을 고르기 편한가요?",
+    "recommend": "문제에서는 시간 조절기를 숨겨 자리를 넓힙니다.",
+    "route": "#/body/label",
     "mobile": true
   }
 ]

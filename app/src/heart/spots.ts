@@ -15,4 +15,6 @@ export function spots(s: Shapes): Spots {
   }
 }
 
+/** 이름표 번호 순서: 왼쪽 줄 위에서 아래로, 다음에 오른쪽 줄 */
+export const TAGS = ['svc', 'pulmonary-valve', 'ra', 'tricuspid', 'rv', 'ivc', 'aorta', 'pulmonary-trunk', 'la', 'pulmonary-veins', 'aortic-valve', 'mitral', 'chordae', 'lv', 'septum'] as const
 export const ORDER = ['pulmonary-veins', 'svc', 'ivc', 'ra', 'la', 'rv', 'lv', 'septum', 'aorta', 'pulmonary-trunk', 'chordae', 'tricuspid', 'mitral', 'aortic-valve', 'pulmonary-valve']

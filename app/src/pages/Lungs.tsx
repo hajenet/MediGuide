@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Controls } from '../lesson/Controls'
+import { LabelStep, useLabelQuiz } from '../lesson/LabelStep'
 import { CheckStep, ExplainStep, RouteStep, StepNav, TermStep } from '../lesson/Steps'
 import type { Said, StepId } from '../lesson/types'
 import { useClock, type Clock } from '../lib/clock'
@@ -10,7 +11,7 @@ import { BREATH, PHASES, breath, phaseAt, pressureWord } from '../lungs/breath'
 import { ChestScene } from '../lungs/ChestScene'
 import { breathDial } from '../lungs/dial'
 import { explainModel, explainPoints, questions } from '../lungs/lesson'
-import { ROUTE, routeView, tryMove, viewOf, type View } from '../lungs/route'
+import { ROUTE, TAGS, routeView, tryMove, viewOf, type View } from '../lungs/route'
 
 const MOVES: Record<string, string> = { inspiration: '수축해 내려감', 'end-inspiration': '가장 낮음', expiration: '이완해 올라감', 'end-expiration': '가장 높음' }
 function Chest({ clock }: { clock: Clock }) {
@@ -40,10 +41,13 @@ function Exchange() {
   </div>
 }
 
+const find = (id: string) => structureOf(lungs, id)
 export function Lungs({ step }: { step: StepId }) {
   const clock = useClock(BREATH, 0.75, 1), [labels, setLabels] = useState(false), [view, setView] = useState<View>('chest')
   const [term, setTerm] = useState('diaphragm'), [at, setAt] = useState(0), [said, setSaid] = useState<Said>({ ok: true, text: '산소가 기관에 있습니다. 다음에 갈 곳을 그림에서 누르세요.' })
   useEffect(() => { save('last', ['lungs', step]); if (step === 'route') setView(routeView(at)); if (step === 'terms') setView(viewOf(term)) }, [step])
+  const quiz = useLabelQuiz(TAGS, find), asking = step === 'label', now = quiz.q.now
+  useEffect(() => { if (asking && now) setView(v => now === 'bronchiole' ? v : viewOf(now)) }, [asking, now])
   const go = (id: string) => { const r = tryMove(at, id); setAt(r.at); setSaid({ ok: r.ok, text: r.message }); if (r.ok) setView(routeView(r.at)) }
   const restart = () => { setAt(0); setView('chest'); setSaid({ ok: true, text: '기관에서 다시 시작합니다.' }) }
   /** 세기관지는 두 그림에 모두 있어 지금 그림을 그대로 둔다 */
@@ -51,8 +55,8 @@ export function Lungs({ step }: { step: StepId }) {
   const Scene = view === 'chest' ? ChestScene : AlveolusScene, pick = step === 'route' ? go : step === 'terms' ? name : undefined
   return <main className="lesson">
     <section className="stage" aria-label={view === 'chest' ? '움직이는 폐' : '폐포의 가스 교환'}>
-      <div className="art"><Scene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at] : undefined} /></div>
-      <Controls dial={breathDial} clock={clock} labels={labels} setLabels={setLabels}><button className="swap" aria-pressed={view === 'alveolus'} onClick={() => setView(view === 'chest' ? 'alveolus' : 'chest')}>폐포 확대</button></Controls>
+      <div className="art"><Scene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at] : undefined} {...(asking ? quiz.scene : {})} /></div>
+      <Controls dial={breathDial} clock={clock} labels={labels} setLabels={asking ? undefined : setLabels}><button className="swap" aria-pressed={view === 'alveolus'} onClick={() => setView(view === 'chest' ? 'alveolus' : 'chest')}>폐포 확대</button></Controls>
     </section>
     <div className="panel">
       <StepNav topic="lungs" step={step} />
@@ -60,6 +64,7 @@ export function Lungs({ step }: { step: StepId }) {
       {step === 'route' && <RouteStep topic={lungs} title="산소가 되어 적혈구까지 가 보세요" intro="노란 방울이 지금 위치입니다. 다음에 갈 곳을 그림에서 누르세요. 세기관지에 닿으면 그림이 폐포로 바뀝니다."
         trail={ROUTE.slice(0, at + 1).map(id => <li key={id}>{structureOf(lungs, id).ko}</li>)} done={at === ROUTE.length - 1} said={said} go={go} restart={restart} started={at > 0} />}
       {step === 'terms' && <TermStep topic={lungs} id={term} pick={name} />}
+      {asking && <LabelStep quiz={quiz} find={find} />}
       {step === 'explain' && <ExplainStep topic={lungs} ask="숨을 들이쉬고 내쉴 때 가로막과 폐포압은 어떻게 바뀌고, 폐포에 닿은 산소는 어떻게 피로 들어가나요?" points={explainPoints} model={explainModel} />}
       {step === 'check' && <CheckStep questions={questions} show={q => { setView(q.view as View); clock.seek(q.time) }} />}
     </div>

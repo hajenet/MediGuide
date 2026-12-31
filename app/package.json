@@ -11,15 +11,20 @@
     "e2e": "node scripts/heavy.mjs \"playwright test\"",
     "check": "node scripts/heavy.mjs \"npm test && npm run build && npm run e2e\"",
     "queue": "node scripts/heavy.mjs --status",
+    "apk": "npm run build && cap sync android && node scripts/heavy.mjs \"node scripts/apk.mjs\"",
+    "apk:install": "npm run apk && node scripts/apk.mjs --install",
     "review": "node ../.claude/skills/review-site/scripts/review.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
     "@fontsource/gothic-a1": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@capacitor/cli": "^8.7.2",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

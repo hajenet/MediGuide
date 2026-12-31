@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const SCREENS = ['', 'heart/see', 'heart/route', 'heart/terms', 'heart/explain', 'heart/check', 'lungs/see', 'lungs/route', 'lungs/terms', 'lungs/explain', 'lungs/check', 'topic/liver', 'topic/arm-iv', 'sources', 'nothing']
+const SCREENS = ['', 'body/see', 'body/label', 'heart/see', 'heart/route', 'heart/terms', 'heart/label', 'heart/explain', 'heart/check', 'lungs/see', 'lungs/route', 'lungs/terms', 'lungs/label', 'lungs/explain', 'lungs/check', 'topic/liver', 'topic/arm-iv', 'sources', 'nothing']
 const scrub = (p: Page) => p.getByRole('slider', { name: '심전도 시간 조절기' })
 const time = async (p: Page) => +(await scrub(p).inputValue())
 
@@ -13,12 +13,12 @@ test('V-01 멈춤과 재생', async ({ page }) => {
   await page.getByRole('button', { name: '재생' }).click(); await expect.poll(() => time(page)).not.toBe(b)
 })
 test('V-02 심전도로 순간을 고른다', async ({ page }) => {
-  await page.goto('#/heart/see'); await scrub(page).fill('0.27')
+  await page.goto('#/heart/see'); await scrub(page).fill('0.3')
   await expect(page.getByRole('button', { name: '재생' })).toBeVisible()
   await expect(scrub(page)).toHaveAttribute('aria-valuetext', '심실 박출')
   await expect(page.getByRole('img', { name: /심실 박출/ })).toBeVisible()
   await expect(page.locator('.facts')).toContainText('반달판막열림')
-  await scrub(page).press('ArrowRight'); expect(await time(page)).toBeCloseTo(0.275)
+  await scrub(page).press('ArrowRight'); expect(await time(page)).toBeCloseTo(0.305)
 })
 test('V-03 단계 이름으로 이동', async ({ page }) => {
   await page.goto('#/heart/see')
@@ -78,7 +78,7 @@ test('S-01 첫 화면에서 움직이는 심장과 10개 주제', async ({ page 
   await page.goto('')
   const cell = page.locator('.hero use').first(), a = await cell.getAttribute('transform')
   await expect.poll(() => cell.getAttribute('transform')).not.toBe(a)
-  await expect(page.locator('.topics a')).toHaveCount(10)
+  await expect(page.locator('[aria-labelledby=list] .topics a')).toHaveCount(10)
   await page.getByRole('link', { name: '심장부터 배우기' }).click(); await expect(page).toHaveURL(/#\/heart\/see/)
   await page.getByRole('link', { name: '용어' }).click(); await page.getByRole('link', { name: 'MediGuide' }).click()
   await expect(page.getByRole('link', { name: '심장 이어서 배우기: 용어' })).toBeVisible()
@@ -89,8 +89,8 @@ test('S-02 준비 중인 주제는 상태와 자료를 보여 준다', async ({ 
   expect(await page.locator('.defs dt').count()).toBeGreaterThan(6)
 })
 test('S-03 출처와 검수 상태', async ({ page }) => {
-  await page.goto('#/sources'); await expect(page.locator('.page section')).toHaveCount(10)
-  await expect(page.getByText('단순화한 점')).toHaveCount(10); await expect(page.locator('main')).toContainText('전문가 검수를 받지 않았습니다')
+  await page.goto('#/sources'); await expect(page.locator('.page section')).toHaveCount(11)
+  await expect(page.getByText('단순화한 점')).toHaveCount(11); await expect(page.locator('main')).toContainText('전문가 검수를 받지 않았습니다')
 })
 
 for (const s of SCREENS) {
@@ -105,7 +105,7 @@ for (const s of SCREENS) {
     expect(violations.filter(v => ['serious', 'critical'].includes(v.impact!)).map(v => `${v.id} ${v.nodes[0].target}`)).toEqual([])
   })
 }
-test('A-04 없는 주소', async ({ page }) => { await page.goto('#/nothing'); await page.getByRole('link', { name: '배울 주제 보기' }).click(); await expect(page.locator('.topics')).toBeVisible() })
+test('A-04 없는 주소', async ({ page }) => { await page.goto('#/nothing'); await page.getByRole('link', { name: '배울 주제 보기' }).click(); await expect(page.getByRole('heading', { name: '배울 주제' })).toBeVisible() })
 test('A-05 저장소를 쓸 수 없어도 동작', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('막힘') } }))
   await page.goto('#/heart/explain'); await page.getByLabel('내 설명').fill('글'); await expect(page.getByText('저장할 수 없습니다')).toBeVisible()

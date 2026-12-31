@@ -5,7 +5,9 @@ import { HeartScene } from '../heart/HeartScene'
 import { explainModel, explainPoints, questions } from '../heart/lesson'
 import { ROUTE, tryMove } from '../heart/route'
 import { useBeat } from '../heart/useBeat'
+import { TAGS } from '../heart/spots'
 import { Controls } from '../lesson/Controls'
+import { LabelStep, useLabelQuiz } from '../lesson/LabelStep'
 import { CheckStep, ExplainStep, RouteStep, StepNav, TermStep } from '../lesson/Steps'
 import type { Said, StepId } from '../lesson/types'
 import type { Clock } from '../lib/clock'
@@ -31,11 +33,12 @@ export function Heart({ step }: { step: StepId }) {
   useEffect(() => { save('last', ['heart', step]) }, [step])
   const go = (id: string) => { const r = tryMove(at, id); setAt(r.at); setSaid({ ok: r.ok, text: r.message }) }
   const restart = () => { setAt(0); setSaid({ ok: true, text: '위대정맥에서 다시 시작합니다.' }) }
+  const quiz = useLabelQuiz(TAGS, structure), asking = step === 'label'
   const pick = step === 'route' ? go : step === 'terms' ? setTerm : undefined
   return <main className="lesson">
     <section className="stage" aria-label="움직이는 심장">
-      <div className="art"><HeartScene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at].id : undefined} /></div>
-      <Controls dial={heartDial} clock={clock} labels={labels} setLabels={setLabels} />
+      <div className="art"><HeartScene time={clock.time} labels={labels} onPick={pick} selected={step === 'terms' ? term : undefined} token={step === 'route' ? ROUTE[at].id : undefined} {...(asking ? quiz.scene : {})} /></div>
+      <Controls dial={heartDial} clock={clock} labels={labels} setLabels={asking ? undefined : setLabels} />
     </section>
     <div className="panel">
       <StepNav topic="heart" step={step} />
@@ -43,6 +46,7 @@ export function Heart({ step }: { step: StepId }) {
       {step === 'route' && <RouteStep topic={heart} title="피 한 방울이 되어 심장을 지나 보세요" intro="노란 방울이 지금 위치입니다. 다음에 갈 곳을 그림에서 누르세요." note="파란 글자는 산소가 적은 피, 빨간 글자는 산소가 많은 피가 지나는 곳입니다."
         trail={ROUTE.slice(0, at + 1).map(s => <li key={s.id} className={s.oxygen ? 'high' : 'low'}>{structure(s.id).ko}</li>)} done={at === ROUTE.length - 1} said={said} go={go} restart={restart} started={at > 0} />}
       {step === 'terms' && <TermStep topic={heart} id={term} pick={setTerm} />}
+      {asking && <LabelStep quiz={quiz} find={structure} />}
       {step === 'explain' && <ExplainStep topic={heart} ask="위대정맥으로 들어온 피가 대동맥으로 나갈 때까지 어디를 지나고, 판막은 언제 여닫히나요?" points={explainPoints} model={explainModel} />}
       {step === 'check' && <CheckStep questions={questions} show={q => clock.seek(q.time)} />}
     </div>

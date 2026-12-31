@@ -1,0 +1,267 @@
+{
+ "id": "body",
+ "ko": "인체 해부도",
+ "en": "Human body",
+ "line": "머리부터 골반까지 장기의 자리를 익히고 이름표를 붙입니다.",
+ "structures": [
+  {
+   "id": "brain",
+   "ko": "뇌",
+   "en": "Brain",
+   "parts": "cerebr 뇌",
+   "desc": "머리뼈가 감싼 기관입니다. 몸의 움직임, 감각, 생각을 조절합니다.",
+   "layer": "front",
+   "topic": "brain"
+  },
+  {
+   "id": "thyroid",
+   "ko": "갑상샘",
+   "en": "Thyroid gland",
+   "parts": "thyr 방패 + oid 닮은",
+   "desc": "목 앞쪽에서 기관을 감싼 나비 모양 샘입니다. 몸이 에너지를 쓰는 속도를 조절하는 호르몬을 만듭니다.",
+   "layer": "front"
+  },
+  {
+   "id": "trachea",
+   "ko": "기관",
+   "en": "Trachea",
+   "parts": "trache 기관",
+   "desc": "목에서 가슴으로 내려가는 공기 통로입니다. 식도의 앞에 있습니다.",
+   "layer": "front",
+   "topic": "lungs"
+  },
+  {
+   "id": "lungs",
+   "ko": "폐",
+   "en": "Lungs",
+   "parts": "pulmon 폐",
+   "desc": "가슴 양쪽을 채운 기관입니다. 오른쪽은 세 엽, 왼쪽은 두 엽이며 산소와 이산화탄소를 바꿉니다.",
+   "layer": "front",
+   "topic": "lungs"
+  },
+  {
+   "id": "heart",
+   "ko": "심장",
+   "en": "Heart",
+   "parts": "cardi 심장",
+   "desc": "두 폐 사이에서 왼쪽으로 조금 치우쳐 있습니다. 온몸으로 피를 보냅니다.",
+   "layer": "front",
+   "topic": "heart"
+  },
+  {
+   "id": "diaphragm",
+   "ko": "가로막",
+   "en": "Diaphragm",
+   "parts": "dia 사이 + phragm 막",
+   "desc": "가슴과 배를 나누는 둥근 지붕 모양 근육입니다. 내려가면 숨이 들어옵니다.",
+   "layer": "front",
+   "topic": "lungs"
+  },
+  {
+   "id": "liver",
+   "ko": "간",
+   "en": "Liver",
+   "parts": "hepat 간",
+   "desc": "오른쪽 윗배에서 갈비뼈의 보호를 받는, 몸에서 가장 큰 샘입니다. 담즙을 만듭니다.",
+   "layer": "front",
+   "topic": "liver"
+  },
+  {
+   "id": "gallbladder",
+   "ko": "쓸개",
+   "en": "Gallbladder",
+   "parts": "cholecyst 쓸개",
+   "desc": "간 아래쪽에 붙은 작은 주머니입니다. 담즙을 저장하고 농축합니다.",
+   "layer": "front",
+   "topic": "gallbladder"
+  },
+  {
+   "id": "stomach",
+   "ko": "위",
+   "en": "Stomach",
+   "parts": "gastr 위",
+   "desc": "왼쪽 윗배에 있는 주머니입니다. 음식을 잠시 담고 산과 섞어 소화를 시작합니다.",
+   "layer": "front"
+  },
+  {
+   "id": "spleen",
+   "ko": "비장",
+   "en": "Spleen",
+   "parts": "splen 비장",
+   "desc": "왼쪽 윗배의 바깥쪽 깊은 곳에 있는 검붉은 기관입니다. 피를 걸러 낡은 적혈구를 없앱니다. 지라라고도 합니다.",
+   "layer": "front"
+  },
+  {
+   "id": "small-intestine",
+   "ko": "소장",
+   "en": "Small intestine",
+   "parts": "enter 창자",
+   "desc": "배 가운데에 구불구불 접힌 긴 관입니다. 영양소를 대부분 흡수합니다.",
+   "layer": "front",
+   "topic": "small-intestine"
+  },
+  {
+   "id": "large-intestine",
+   "ko": "대장",
+   "en": "Large intestine",
+   "parts": "col 잘록창자",
+   "desc": "구불구불한 긴 관의 세 면을 액자처럼 두른 굵은 관입니다. 물을 흡수하고 대변을 만듭니다.",
+   "layer": "front",
+   "topic": "large-intestine"
+  },
+  {
+   "id": "appendix",
+   "ko": "막창자꼬리",
+   "en": "Appendix",
+   "parts": "append 매달린",
+   "desc": "오른쪽 아랫배의 막창자에 달린 가느다란 관입니다. 충수라고도 합니다.",
+   "layer": "front",
+   "topic": "large-intestine"
+  },
+  {
+   "id": "bladder",
+   "ko": "방광",
+   "en": "Urinary bladder",
+   "parts": "cyst 주머니",
+   "desc": "골반 안, 두덩뼈 뒤에 있는 주머니입니다. 소변을 모아 둡니다.",
+   "layer": "both"
+  },
+  {
+   "id": "esophagus",
+   "ko": "식도",
+   "en": "Esophagus",
+   "parts": "esophag 식도",
+   "desc": "기관 뒤를 지나 음식을 위로 보내는 약 25cm의 근육 관입니다.",
+   "layer": "back"
+  },
+  {
+   "id": "aorta",
+   "ko": "대동맥",
+   "en": "Aorta",
+   "parts": "aort 대동맥",
+   "desc": "심장에서 나와 척추 앞을 따라 내려가는 가장 굵은 동맥입니다.",
+   "layer": "back",
+   "topic": "circulation"
+  },
+  {
+   "id": "ivc",
+   "ko": "아래대정맥",
+   "en": "Inferior vena cava",
+   "parts": "ven 정맥 + cav 빈 공간",
+   "desc": "다리와 배의 피를 심장으로 돌려보내는 굵은 정맥입니다. 척추의 오른쪽 앞을 지납니다.",
+   "layer": "back",
+   "topic": "circulation"
+  },
+  {
+   "id": "adrenal",
+   "ko": "부신",
+   "en": "Adrenal gland",
+   "parts": "ad 가까이 + ren 콩팥",
+   "desc": "콩팥 위에 하나씩 얹힌 작은 샘입니다. 스트레스와 혈압 조절에 관여하는 호르몬을 만듭니다.",
+   "layer": "back"
+  },
+  {
+   "id": "kidney",
+   "ko": "콩팥",
+   "en": "Kidney",
+   "parts": "ren, nephr 콩팥",
+   "desc": "배 뒤쪽에 좌우로 하나씩 있습니다. 피를 걸러 소변을 만듭니다. 오른쪽이 조금 낮습니다. 신장이라고도 합니다.",
+   "layer": "back"
+  },
+  {
+   "id": "ureter",
+   "ko": "요관",
+   "en": "Ureter",
+   "parts": "ureter 요관",
+   "desc": "좌우 하나씩 있는 가는 관입니다. 소변을 아래쪽 주머니로 보냅니다.",
+   "layer": "back"
+  },
+  {
+   "id": "duodenum",
+   "ko": "샘창자",
+   "en": "Duodenum",
+   "parts": "duoden 열둘",
+   "desc": "췌장 머리를 C자로 감싼, 소장의 첫 부분입니다. 길이는 약 25cm이고 십이지장이라고도 합니다.",
+   "layer": "back",
+   "topic": "small-intestine"
+  },
+  {
+   "id": "pancreas",
+   "ko": "췌장",
+   "en": "Pancreas",
+   "parts": "pan 모두 + creas 살",
+   "desc": "위 뒤에 가로로 누운 길쭉한 샘입니다. 소화효소와 인슐린을 만듭니다.",
+   "layer": "back"
+  }
+ ],
+ "visual": {
+  "view": "앞에서 본 몸. 그림의 왼쪽이 환자의 오른쪽. 앞쪽 장기와 뒤쪽 장기 두 층",
+  "technique": "SVG. 호흡 한 번(4초) 동안 심장이 다섯 번 뛴다",
+  "must": [
+   "간과 쓸개는 환자의 오른쪽, 위와 비장은 왼쪽",
+   "오른콩팥이 왼콩팥보다 낮다",
+   "대장이 소장을 세 면에서 두른다",
+   "막창자꼬리는 환자의 오른쪽 아래",
+   "샘창자가 췌장 머리를 감싼다",
+   "식도는 기관 뒤에 있다",
+   "요관이 콩팥과 방광을 잇는다"
+  ],
+  "simplified": [
+   "장기의 크기와 자리는 사람마다 다르며 평균적인 모습으로 그렸다",
+   "장기 사이의 막과 지방, 작은 혈관은 뺐다",
+   "소장은 실제보다 짧고 단순하게 그렸다",
+   "호흡과 박동에 따른 움직임을 실제보다 크게 그렸다",
+   "생식기관은 그리지 않았다"
+  ]
+ },
+ "sources": [
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 1.6 Anatomical Terminology",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 13.2 The Central Nervous System",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 17.4 The Thyroid Gland",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 17.6 The Adrenal Glands",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.3 The Mouth, Pharynx, and Esophagus",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.4 The Stomach",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.5 The Small and Large Intestines",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 25.2 Gross Anatomy of Urine Transport",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport"
+  },
+  {
+   "title": "OpenStax Anatomy and Physiology 2e, 25.3 Gross Anatomy of the Kidney",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney"
+  }
+ ],
+ "review": {
+  "status": "draft",
+  "needs": "해부학 또는 간호학 전문가 검수"
+ }
+}
