@@ -1,11 +1,11 @@
 {
  "order": 10,
  "id": "arm-iv",
- "ko": "팔 정맥주사",
+ "ko": "정맥주사",
  "en": "Peripheral IV insertion",
  "system": "간호 술기",
  "stage": "planned",
- "line": "피부 아래에서 바늘과 카테터가 어떻게 움직이는지 단면으로 봅니다.",
+ "line": "팔에서 정맥을 찾고, 안 되면 발에서 찾고, 바늘과 카테터가 들어가는 모습을 단면으로 봅니다.",
  "structures": [
   {
    "id": "cephalic",
@@ -55,13 +55,27 @@
    "en": "Catheter",
    "parts": "cathet 안으로 넣다",
    "desc": "바늘을 뺀 뒤 정맥에 남는 부드러운 관입니다."
+  },
+  {
+   "id": "dorsal-arch",
+   "ko": "발등정맥활",
+   "en": "Dorsal venous arch",
+   "parts": "dors 등 + ven 정맥",
+   "desc": "발등을 가로지르는 얕은 정맥입니다. 팔을 쓸 수 없을 때만 살펴봅니다."
+  },
+  {
+   "id": "great-saphenous",
+   "ko": "큰두렁정맥",
+   "en": "Great saphenous vein",
+   "parts": "saphen 두렁정맥",
+   "desc": "발 안쪽에서 시작해 안쪽복사 앞을 지나 다리 안쪽으로 올라갑니다."
   }
  ],
  "motion": [
   {
    "id": "select",
    "ko": "정맥 고르기",
-   "desc": "되도록 먼 쪽(손 쪽)부터, 곧고 탄력 있으며 움직이지 않는 정맥을 찾습니다."
+   "desc": "아래팔에서 곧고 탄력 있으며 움직이지 않는 정맥을 먼저 찾습니다. 팔을 쓸 수 없을 때만 발을 봅니다."
   },
   {
    "id": "dilate",
@@ -95,16 +109,24 @@
   "must": [
    "바늘을 카테터 안으로 다시 넣지 않는다",
    "지혈대는 주사 부위보다 몸쪽에 있다",
-   "통증이나 저항, 부종이 있으면 멈춘다"
+   "통증이나 저항, 부종이 있으면 멈춘다",
+   "발의 정맥은 팔을 쓸 수 없을 때만 고른다"
   ],
   "simplified": [
-   "무균 준비와 환자 확인은 별도 단계로 안내한다"
+   "무균 준비와 환자 확인은 별도 단계로 안내한다",
+   "정맥은 사람마다 자리와 모양이 다르다",
+   "단면의 두께와 길이는 실제 비율과 다르다"
   ]
  },
  "mistakes": [
-  "뺀 바늘을 카테터에 다시 넣으면 카테터 끝이 잘려 혈관에 남을 수 있다."
+  "뺀 바늘을 카테터에 다시 넣으면 카테터 끝이 잘려 혈관에 남을 수 있다.",
+  "발의 정맥이 잘 보인다고 먼저 고르면 혈전과 정맥염의 위험이 커진다."
  ],
  "sources": [
+  {
+   "title": "병원간호사회 근거기반 임상간호실무지침, 정맥주입요법 (2017 개정)",
+   "url": "https://khna.or.kr/home/data/khna_guide_ebp09.pdf"
+  },
   {
    "title": "Open RN Nursing Advanced Skills, 1.5 Checklist: IV Insertion",
    "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/1-5-checklist-iv-insertion/"

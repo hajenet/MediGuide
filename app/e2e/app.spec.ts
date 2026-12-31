@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const SCREENS = ['', 'learn', 'quiz', 'body/see', 'body/label', 'heart/see', 'heart/route', 'heart/terms', 'heart/label', 'heart/explain', 'heart/check', 'lungs/see', 'lungs/route', 'lungs/terms', 'lungs/label', 'lungs/explain', 'lungs/check', 'topic/liver', 'topic/arm-iv', 'sources', 'nothing']
+const SCREENS = ['', 'practice', 'iv/arm', 'iv/foot', 'iv/steps', 'iv/try', 'iv/check', 'shot/see', 'bp/see', 'learn', 'quiz', 'body/see', 'body/label', 'heart/see', 'heart/route', 'heart/terms', 'heart/label', 'heart/explain', 'heart/check', 'lungs/see', 'lungs/route', 'lungs/terms', 'lungs/label', 'lungs/explain', 'lungs/check', 'topic/liver', 'topic/arm-iv', 'sources', 'nothing']
 const scrub = (p: Page) => p.getByRole('slider', { name: '심전도 시간 조절기' })
 const time = async (p: Page) => +(await scrub(p).inputValue())
 
@@ -76,36 +76,36 @@ test('Q-01 틀리면 이유와 그림의 순간을 보여 준다', async ({ page
 })
 test('S-01 폰 첫 화면에서 갈 곳이 스크롤 없이 다 보인다', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await page.goto('')
-  const menuTop = (await page.locator('.menu').boundingBox())!.y, tiles = page.locator('.tiles a'); await expect(tiles).toHaveCount(4)
-  for (const name of ['인체해부도', '이름표 문제', '심장', '폐']) { const box = (await tiles.filter({ has: page.locator('b', { hasText: new RegExp(`^${name}$`) }) }).boundingBox())!; expect(box.y + box.height, name).toBeLessThanOrEqual(menuTop) }
-  await tiles.filter({ hasText: '심장' }).click(); await expect(page).toHaveURL(/#\/heart\/see/)
+  const menuTop = (await page.locator('.menu').boundingBox())!.y, tiles = page.locator('.tiles a'); await expect(tiles).toHaveCount(6)
+  for (const name of ['인체해부도', '이름표 문제', '심장', '폐', '정맥주사', '혈압 재기']) { const box = (await tiles.filter({ has: page.locator('b', { hasText: new RegExp(`^${name}$`) }) }).boundingBox())!; expect(box.y + box.height, name).toBeLessThanOrEqual(menuTop) }
+  await tiles.filter({ has: page.locator('b', { hasText: /^심장$/ }) }).click(); await expect(page).toHaveURL(/#\/heart\/see/)
   await page.getByRole('link', { name: '용어' }).click(); await page.getByRole('link', { name: '홈', exact: true }).click()
   await expect(page.getByRole('link', { name: '심장 이어서 배우기: 용어' })).toBeVisible()
 })
 for (const width of [390, 1280]) test(`S-04 어디서나 메뉴가 보인다 ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 }); const menu = page.getByRole('navigation', { name: '메뉴' })
-  for (const [route, now] of [['', '홈'], ['body/see', '해부도'], ['learn', '장기 배우기'], ['heart/see', '장기 배우기'], ['lungs/check', '장기 배우기'], ['topic/liver', '장기 배우기'], ['quiz', '이름표 문제'], ['body/label', '이름표 문제'], ['heart/label', '이름표 문제'], ['sources', '']]) {
+  for (const [route, now] of [['', '홈'], ['body/see', '해부도'], ['learn', '장기'], ['heart/see', '장기'], ['lungs/check', '장기'], ['topic/liver', '장기'], ['quiz', '이름표'], ['body/label', '이름표'], ['heart/label', '이름표'], ['practice', '실습'], ['iv/try', '실습'], ['bp/see', '실습'], ['sources', '']]) {
     await page.goto(`#/${route}`); await page.locator('h1').waitFor(); await page.evaluate(() => scrollTo(0, 400))
-    await expect(menu.getByRole('link')).toHaveText(['홈', '해부도', '장기 배우기', '이름표 문제']); for (const l of await menu.getByRole('link').all()) await expect(l).toBeInViewport({ ratio: 1 })
+    await expect(menu.getByRole('link')).toHaveText(['홈', '해부도', '장기', '이름표', '실습']); for (const l of await menu.getByRole('link').all()) await expect(l).toBeInViewport({ ratio: 1 })
     await expect(menu.locator('[aria-current]')).toHaveText(now ? [now] : [])
   }
 })
-test('S-05 장기 배우기에 10개 주제가 있다', async ({ page }) => { await page.goto('#/learn'); await expect(page.locator('.tiles a')).toHaveCount(2); await expect(page.locator('.topics a')).toHaveCount(8) })
+test('S-05 장기 배우기에 9개 주제가 있다', async ({ page }) => { await page.goto('#/learn'); await expect(page.locator('.tiles a')).toHaveCount(2); await expect(page.locator('.topics a')).toHaveCount(7) })
 test('S-06 이름표 문제를 고른다', async ({ page }) => {
-  await page.goto(''); await page.getByRole('navigation', { name: '메뉴' }).getByRole('link', { name: '이름표 문제' }).click(); await expect(page.locator('.tiles a')).toHaveCount(3)
+  await page.goto(''); await page.getByRole('navigation', { name: '메뉴' }).getByRole('link', { name: '이름표' }).click(); await expect(page.locator('.tiles a')).toHaveCount(3)
   await page.locator('.tiles a').filter({ hasText: '폐' }).click(); await expect(page).toHaveURL(/#\/lungs\/label/)
 })
 test('S-07 배우는 중인 장기와 다른 장기로 가는 길', async ({ page }) => {
   await page.goto('#/heart/see'); await expect(page.locator('.where')).toContainText('심장'); await page.getByRole('link', { name: '다른 장기 배우기' }).click(); await expect(page).toHaveURL(/#\/learn/)
 })
 test('S-02 준비 중인 주제는 상태와 자료를 보여 준다', async ({ page }) => {
-  await page.goto('#/learn'); await page.getByRole('link', { name: /정맥주사/ }).click()
-  await expect(page.locator('.notice')).toContainText('제작 중'); await expect(page.locator('.notice')).toContainText('검수 전 공개 금지')
+  await page.goto('#/learn'); await page.getByRole('link', { name: /간소엽/ }).click()
+  await expect(page.locator('.notice')).toContainText('제작 중')
   expect(await page.locator('.defs dt').count()).toBeGreaterThan(6)
 })
 test('S-03 출처와 검수 상태', async ({ page }) => {
-  await page.goto('#/sources'); await expect(page.locator('.page section')).toHaveCount(11)
-  await expect(page.getByText('단순화한 점')).toHaveCount(11); await expect(page.locator('main')).toContainText('전문가 검수를 받지 않았습니다')
+  await page.goto('#/sources'); await expect(page.locator('.page section')).toHaveCount(13)
+  await expect(page.getByText('단순화한 점')).toHaveCount(13); await expect(page.locator('main')).toContainText('전문가 검수를 받지 않았습니다')
 })
 
 for (const s of SCREENS) {

@@ -21,6 +21,120 @@
     "route": "#/quiz"
   },
   {
+    "id": "practice",
+    "title": "간호 실습",
+    "question": "먼저 만든 세 실습이 알맞나요? 다음에는 무엇을 만들까요?",
+    "recommend": "정맥주사, 혈압 재기, 주사 각도를 먼저 만들었습니다.",
+    "route": "#/practice"
+  },
+  {
+    "id": "iv-arm",
+    "title": "정맥주사: 팔에서 찾기",
+    "question": "고를 곳과 피할 곳의 설명이 실제 실습과 맞나요?",
+    "recommend": "아래팔을 먼저, 팔오금과 손목 안쪽은 피합니다.",
+    "route": "#/iv/arm",
+    "actions": [
+      [
+        "click",
+        "button:text-is(\"지혈대 묶기\")"
+      ],
+      [
+        "click",
+        "[data-site=arm-cephalic]"
+      ]
+    ]
+  },
+  {
+    "id": "iv-foot",
+    "title": "정맥주사: 발에서 찾기",
+    "question": "발을 마지막 선택으로 안내하는 방식이 알맞나요?",
+    "recommend": "팔을 쓸 수 없을 때만 고르고 위험을 먼저 알립니다.",
+    "route": "#/iv/foot",
+    "actions": [
+      [
+        "click",
+        "button:text-is(\"지혈대 묶기\")"
+      ],
+      [
+        "click",
+        "[data-site=foot-saphenous]"
+      ]
+    ]
+  },
+  {
+    "id": "iv-steps",
+    "title": "정맥주사: 찌르는 순서",
+    "question": "단면 그림으로 순서가 이해되나요?",
+    "recommend": "피 비침 뒤 각도를 낮추는 까닭을 단면으로 보여 줍니다.",
+    "route": "#/iv/steps",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "9.7"
+      ],
+      [
+        "click",
+        "button:text-is(\"이름표\")"
+      ]
+    ]
+  },
+  {
+    "id": "iv-try",
+    "title": "정맥주사: 직접 해보기",
+    "question": "각도와 깊이를 조절해 보는 방식이 도움이 될까요?",
+    "recommend": "미끄러짐과 뚫림을 직접 겪고 고치게 합니다.",
+    "route": "#/iv/try",
+    "actions": [
+      [
+        "fill",
+        "#angle",
+        "45"
+      ],
+      [
+        "click",
+        "button:text-is(\"피부 당기기\")"
+      ],
+      [
+        "fill",
+        "#depth",
+        "260"
+      ]
+    ]
+  },
+  {
+    "id": "bp",
+    "title": "혈압 재기",
+    "question": "소리가 나는 까닭이 그림으로 보이나요?",
+    "recommend": "커프 압력과 동맥이 열리는 모습을 함께 보여 줍니다.",
+    "route": "#/bp/see",
+    "actions": [
+      [
+        "fill",
+        ".ecg input",
+        "20.1"
+      ]
+    ]
+  },
+  {
+    "id": "shot",
+    "title": "주사 각도",
+    "question": "세 가지 주사의 차이가 잘 보이나요?",
+    "recommend": "같은 단면에서 각도와 약이 퍼지는 층만 바꿉니다.",
+    "route": "#/shot/see",
+    "actions": [
+      [
+        "click",
+        "button:text-is(\"피하주사\")"
+      ],
+      [
+        "fill",
+        ".ecg input",
+        "3.4"
+      ]
+    ]
+  },
+  {
     "id": "body-front",
     "title": "인체 해부도: 앞쪽 장기",
     "question": "장기의 자리와 그림 품질이 해부도로 쓰기에 충분한가요?",
@@ -497,5 +611,29 @@
     "recommend": "문제에서는 시간 조절기를 숨겨 자리를 넓힙니다.",
     "route": "#/body/label",
     "mobile": true
+  },
+  {
+    "id": "m-iv",
+    "title": "폰: 정맥주사 해보기",
+    "question": "폰에서 조절하기 편한가요?",
+    "recommend": "그림은 위에 붙고 조절기는 아래에 둡니다.",
+    "route": "#/iv/try",
+    "mobile": true,
+    "actions": [
+      [
+        "click",
+        "button:text-is(\"피부 당기기\")"
+      ],
+      [
+        "fill",
+        "#angle",
+        "20"
+      ],
+      [
+        "fill",
+        "#depth",
+        "200"
+      ]
+    ]
   }
 ]

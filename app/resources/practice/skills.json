@@ -1,0 +1,60 @@
+[
+ {
+  "id": "shot",
+  "ko": "주사 각도",
+  "line": "같은 바늘이라도 각도와 깊이에 따라 약이 닿는 곳이 달라집니다.",
+  "visual": {
+   "simplified": [
+    "피부와 지방의 두께는 사람과 부위마다 다르다",
+    "바늘 길이는 실제 비율과 다르다"
+   ]
+  },
+  "sources": [
+   {
+    "title": "Open RN Nursing Skills, 18.4 Intradermal",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/18-4-administering-intradermal-medication/"
+   },
+   {
+    "title": "Open RN Nursing Skills, 18.5 Subcutaneous",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/18-5-administering-subcutaneous-medication/"
+   },
+   {
+    "title": "Open RN Nursing Skills, 18.6 Intramuscular",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/18-6-administering-intramuscular-medications/"
+   }
+  ],
+  "review": {
+   "status": "draft",
+   "needs": "간호 술기 전문가 검수 전 공개 금지"
+  }
+ },
+ {
+  "id": "bp",
+  "ko": "혈압 재기",
+  "line": "커프 압력이 내려가며 소리가 생겼다 사라지는 까닭을 봅니다.",
+  "visual": {
+   "simplified": [
+    "혈압이 120/80인 사람 한 명을 예로 들었다",
+    "실제 소리는 다섯 단계로 바뀌지만 첫 소리와 사라지는 소리만 다룬다"
+   ]
+  },
+  "sources": [
+   {
+    "title": "OpenStax Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
+   },
+   {
+    "title": "Open RN Nursing Skills, 3.2 Blood Pressure Basics",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/3-2-blood-pressure-basics/"
+   },
+   {
+    "title": "Open RN Nursing Skills, 3.3 Blood Pressure Assessment",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/3-3-blood-pressure-assessment/"
+   }
+  ],
+  "review": {
+   "status": "draft",
+   "needs": "간호 술기 전문가 검수 전 공개 금지"
+  }
+ }
+]

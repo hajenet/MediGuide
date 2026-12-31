@@ -78,6 +78,8 @@ summary { min-height: var(--press); padding: var(--s2) 0; font-weight: 600; curs
 .opts .right { border: 2px solid var(--drape); background: var(--tint); font-weight: 600; } .opts .miss { border: 2px solid var(--wrong); }
 .defs > div { padding: var(--s3) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 12em 1fr; gap: var(--s3); } .defs dt { font-weight: 600; } .defs dt span { display: block; font-weight: 400; color: var(--ink-soft); font-size: var(--t1); }
 .plain li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); } .notice { background: var(--tint); border-left: 5px solid var(--drape); padding: var(--s3); }
+.slide label { display: flex; justify-content: space-between; font-weight: 600; } .slide b { font-size: var(--t3); font-variant-numeric: tabular-nums; } .slide input { width: 100%; height: var(--press); margin: 0; accent-color: var(--drape); cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
 .ask { font-size: var(--t3); font-weight: 600; }
 .page section { margin-top: var(--s5); }
 
